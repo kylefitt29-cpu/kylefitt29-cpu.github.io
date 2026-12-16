@@ -111,9 +111,9 @@
       font-size: 0.7rem;
       padding: 0.15rem 0.45rem;
       border-radius: 6px;
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
     }
 
     .sidebar-footer { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--card-border); font-size: 0.8rem; color: var(--text-muted); text-align: center; }
@@ -187,35 +187,80 @@
     .discord-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.75rem;
+      justify-content: center;
+      gap: 0.65rem;
       background: var(--accent);
       color: #fff;
       text-decoration: none;
       font-weight: 600;
-      font-size: 1.05rem;
-      padding: 0.95rem 2rem;
+      font-size: 1rem;
+      padding: 0.9rem 1.6rem;
       border-radius: 12px;
       box-shadow: 0 8px 30px var(--glow);
       transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
     .discord-btn:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 12px 38px rgba(88, 101, 242, 0.55); }
-    .discord-btn svg { width: 24px; height: 24px; fill: currentColor; }
+    .discord-btn svg { width: 22px; height: 22px; fill: currentColor; }
 
-    .maintenance-box { background: #000000; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 20px; padding: 5rem 2rem; text-align: center; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85); }
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.4rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
 
-    .maint-tag {
+    .secondary-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.22); }
+
+    /* Shop Product Card */
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      max-width: 420px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .product-card:hover { transform: translateY(-4px); border-color: rgba(88, 101, 242, 0.5); }
+
+    .product-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-bottom: 1px solid var(--card-border);
+      display: block;
+    }
+
+    .product-body { padding: 1.5rem; }
+    .product-tag {
       display: inline-block;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      background: rgba(234, 179, 8, 0.14);
-      border: 1px solid rgba(234, 179, 8, 0.4);
-      color: #fde047;
-      font-size: 0.82rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.05em;
       text-transform: uppercase;
-      margin-bottom: 1.25rem;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background: rgba(88, 101, 242, 0.16);
+      color: #a5b4fc;
+      margin-bottom: 0.75rem;
+    }
+
+    .product-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 1.35rem;
     }
 
     .section-header { margin-bottom: 2rem; }
@@ -257,7 +302,7 @@
 
     <div class="tab-list">
       <button class="tab-btn active" data-tab="home">&#127968; Home</button>
-      <button class="tab-btn" data-tab="shop">&#128722; Shop <span class="tab-badge">Maint.</span></button>
+      <button class="tab-btn" data-tab="shop">&#128722; Shop <span class="tab-badge">New</span></button>
       <button class="tab-btn" data-tab="discord">&#128172; Discord Server</button>
       <button class="tab-btn" data-tab="about">&#8505;&#65039; Info / About Us</button>
       <button class="tab-btn" data-tab="team">&#128081; Team</button>
@@ -285,14 +330,30 @@
       </div>
     </section>
 
+    <!-- Live Shop Tab -->
     <section id="tab-shop" class="tab-panel">
-      <div class="maintenance-box">
-        <span class="maint-tag">&#9888; In Maintenance</span>
-        <h2 style="font-size: 2.2rem; margin-bottom: 0.75rem;">Apex Assets Shop</h2>
-        <p style="color: #94a3b8; max-width: 480px; margin: 0 auto 2rem; line-height: 1.6;">
-          Our store is currently in maintenance while we stock new packs and set up checkout. Join our Discord server to get notified the second it opens!
-        </p>
-        <a href="#" class="discord-btn invite-link" target="_blank" rel="noopener noreferrer">Get Updates in Discord</a>
+      <div class="section-header">
+        <h2>Apex Assets Shop</h2>
+        <p>Purchase via Roblox Gamepass, then join our Discord to claim your instant file download.</p>
+      </div>
+
+      <div class="product-card">
+        <img src="logov2.png" alt="LoadingScreen v1" class="product-img" />
+        <div class="product-body">
+          <span class="product-tag">Roblox Studio Script</span>
+          <h3 style="font-size: 1.35rem; margin-bottom: 0.5rem;">LoadingScreen v1</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+            Smooth, custom-animated dark-mode loading screen with live percentage progress bar and fade-out transition. Drag-and-drop setup into ReplicatedFirst.
+          </p>
+          <div class="product-actions">
+            <a href="#" class="discord-btn gamepass-link" target="_blank" rel="noopener noreferrer">
+              Buy Gamepass on Roblox
+            </a>
+            <a href="#" class="secondary-btn invite-link" target="_blank" rel="noopener noreferrer">
+              Claim File in Discord
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -376,6 +437,11 @@
     const inviteUrl = 'https://' + 'discord.gg/' + 'QYnQuY4Eak';
     document.querySelectorAll('.invite-link').forEach(link => {
       link.href = inviteUrl;
+    });
+
+    const gamepassUrl = 'https://' + 'https://roblox.com' + '2126468897/LoadingScreen-v1';
+    document.querySelectorAll('.gamepass-link').forEach(link => {
+      link.href = gamepassUrl;
     });
 
     const tabBtns = document.querySelectorAll('.tab-btn');
