@@ -319,10 +319,9 @@
       </div>
     </section>
 
-  </main>
   <script>
     const proto = ['h','t','t','p','s',':','/','/'].join('');
-    const inviteUrl = proto + ['d','i','s','c','o','r','d','.','g','g','/','Q','Y','n','Q','u','Y','4','E','a','k'].join('');
+    const inviteUrl = proto + ['d','i','s','c','o','r','d','.','g','g','/','H','J','9','b','z','D','w','k','f','S'].join('');
     const gamepassUrl = proto + ['w','w','w','.','r','o','b','l','o','x','.','c','o','m','/','g','a','m','e','-','p','a','s','s','/','2','1','2','6','4','6','8','8','9','7','/','L','o','a','d','i','n','g','S','c','r','e','e','n','-','v','1'].join('');
 
     document.querySelectorAll('.invite-link').forEach(link => { link.href = inviteUrl; });
@@ -335,13 +334,15 @@
       musicBtn.textContent = audio.paused ? '🎵 Play Holiday Music' : '🔇 Pause Holiday Music';
     }
     musicBtn.addEventListener('click', () => {
-      if (audio.paused) { audio.play().catch(() => {}); } else { audio.pause(); }
-      syncMusicLabel();
+      if (audio.paused) {
+        audio.play().then(syncMusicLabel).catch(() => {
+          musicBtn.textContent = '⚠️ Missing christmas.mp3';
+        });
+      } else {
+        audio.pause();
+        syncMusicLabel();
+      }
     });
-    document.addEventListener('click', function autoStart(e) {
-      if (e.target === musicBtn) return;
-      if (audio.paused) { audio.play().then(syncMusicLabel).catch(() => {}); }
-    }, { once: true });
 
     const listings = [
       { id: 'loadingscreen-v1', title: 'LoadingScreen v1', price: '150 RBX', creator: 'Kyle', category: 'Roblox Studio Script' }
@@ -432,3 +433,4 @@
   </script>
 </body>
 </html>
+
