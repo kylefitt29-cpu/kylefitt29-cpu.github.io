@@ -3,471 +3,536 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apex Assets — Holiday Hub</title>
+  <title>Apex Assets — Winter Edition</title>
+  <meta property="og:title" content="Apex Assets — Winter Edition" />
+  <meta property="og:description" content="Curated Roblox Studio assets, live interactive previews, and community drops." />
+  <meta property="og:image" content="logo.png" />
   <link rel="icon" type="image/png" href="logo.png" />
   <style>
     :root {
-      --bg-dark: #07120e;
-      --sidebar-bg: rgba(9, 24, 18, 0.92);
-      --card-bg: rgba(14, 32, 25, 0.76);
-      --card-border: rgba(251, 191, 36, 0.18);
-      --accent: #dc2626;
-      --accent-hover: #b91c1c;
-      --pine: #16a34a;
-      --gold: #fbbf24;
-      --glow: rgba(220, 38, 38, 0.36);
-      --text-main: #fefce8;
-      --text-muted: #cbd5e1;
-      --sidebar-width: 252px;
+      --bg-0: #040b09;
+      --bg-1: #0a1f18;
+      --glass: rgba(11, 28, 22, 0.72);
+      --glass-strong: rgba(8, 20, 16, 0.92);
+      --line: rgba(252, 211, 77, 0.2);
+      --line-soft: rgba(255, 255, 255, 0.08);
+      --crimson: #e11d48;
+      --crimson-deep: #9f1239;
+      --gold: #fcd34d;
+      --amber: #f59e0b;
+      --mint: #34d399;
+      --ink: #fffdf5;
+      --muted: #b6c7bf;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    body { background: radial-gradient(circle at top, #132a20 0%, var(--bg-dark) 62%); color: var(--text-main); min-height: 100vh; overflow-x: hidden; display: flex; }
-    #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
-    #mouse-glow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; background: radial-gradient(560px circle at var(--x, 50%) var(--y, 50%), rgba(251, 191, 36, 0.13), transparent 70%); }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(900px circle at 15% 8%, rgba(225, 29, 72, 0.16), transparent 58%),
+        radial-gradient(850px circle at 88% 12%, rgba(252, 211, 77, 0.14), transparent 55%),
+        radial-gradient(1000px circle at 50% 95%, rgba(16, 185, 129, 0.14), transparent 60%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 70%);
+      overflow-x: hidden;
+    }
 
-    .light-strand { position: fixed; top: 0; left: 0; width: 100%; height: 74px; z-index: 80; pointer-events: none; overflow: hidden; }
-    .light-wire { position: absolute; top: 0; left: 0; width: 100%; height: 42px; display: block; }
-    .bulb-unit { position: absolute; width: 14px; transform: translateX(-50%); transform-origin: top center; }
-    .bulb-socket { width: 8px; height: 7px; margin: 0 auto; background: linear-gradient(90deg, #0b1f16, #244a38, #0b1f16); border-radius: 2px 2px 1px 1px; }
-    .bulb-glass { width: 12px; height: 19px; margin: -1px auto 0; border-radius: 50% 50% 46% 46% / 36% 36% 64% 64%; background: radial-gradient(circle at 38% 32%, #ffffff 0%, var(--c) 48%, rgba(0, 0, 0, 0.35) 100%); box-shadow: 0 4px 12px 2px var(--c), 0 8px 28px 6px var(--g); animation: twinkle var(--d, 2.8s) ease-in-out infinite alternate; animation-delay: var(--delay, 0s); }
-    @keyframes twinkle { 0% { opacity: 0.62; filter: brightness(0.82); } 100% { opacity: 1; filter: brightness(1.28); } }
+    #snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    #aurora-cursor { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 35%), rgba(252, 211, 77, 0.1), transparent 70%); }
 
-    .sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-width); height: 100vh; background: var(--sidebar-bg); border-right: 1px solid var(--card-border); backdrop-filter: blur(16px); padding: 3.1rem 1rem 1.5rem; display: flex; flex-direction: column; z-index: 50; transition: transform 0.25s ease; overflow-y: auto; }
-    .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.03em; display: flex; align-items: center; gap: 0.7rem; padding: 0 0.5rem 1.35rem; border-bottom: 1px solid var(--card-border); margin-bottom: 1rem; }
-    .logo-img { width: 36px; height: 36px; border-radius: 9px; object-fit: cover; box-shadow: 0 0 18px var(--glow); border: 1px solid rgba(251, 191, 36, 0.45); flex-shrink: 0; }
-    .tab-list { display: flex; flex-direction: column; gap: 0.35rem; }
+    .light-strand { position: fixed; top: 0; left: 0; width: 100%; height: 70px; z-index: 90; pointer-events: none; overflow: hidden; transition: opacity 0.25s ease; }
+    .light-strand.off { opacity: 0; }
+    .light-wire { position: absolute; top: 0; left: 0; width: 100%; height: 40px; display: block; }
+    .bulb-unit { position: absolute; width: 14px; transform-origin: top center; }
+    .bulb-socket { width: 8px; height: 7px; margin: 0 auto; background: linear-gradient(90deg, #071912, #25523e, #071912); border-radius: 2px 2px 1px 1px; }
+    .bulb-glass { width: 11px; height: 18px; margin: -1px auto 0; border-radius: 50% 50% 45% 45% / 35% 35% 65% 65%; background: radial-gradient(circle at 38% 30%, #fff 0%, var(--c) 50%, rgba(0,0,0,0.35) 100%); box-shadow: 0 4px 12px 2px var(--c), 0 9px 26px 6px var(--g); animation: glowPulse var(--d, 2.6s) ease-in-out infinite alternate; animation-delay: var(--delay, 0s); }
+    @keyframes glowPulse { 0% { opacity: 0.6; filter: brightness(0.84); } 100% { opacity: 1; filter: brightness(1.3); } }
 
-    .tab-btn { width: 100%; display: flex; align-items: center; gap: 0.7rem; padding: 0.76rem 0.9rem; border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--text-muted); font-size: 0.92rem; font-weight: 600; cursor: pointer; text-align: left; transition: all 0.2s ease; }
-    .tab-btn:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
-    .tab-btn.active { background: rgba(220, 38, 38, 0.22); border-color: rgba(251, 191, 36, 0.45); color: #fff; box-shadow: 0 4px 18px rgba(220, 38, 38, 0.22); }
+    .dock-wrap { position: fixed; top: 38px; left: 0; width: 100%; display: flex; justify-content: center; padding: 0 1rem; z-index: 85; pointer-events: none; }
+    .dock {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      max-width: 1120px;
+      padding: 0.48rem 0.6rem;
+      border-radius: 999px;
+      background: var(--glass-strong);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .dock::-webkit-scrollbar { display: none; }
+    .brand-chip { display: flex; align-items: center; gap: 0.55rem; padding: 0.25rem 0.7rem 0.25rem 0.28rem; border-right: 1px solid var(--line-soft); margin-right: 0.15rem; flex-shrink: 0; font-weight: 800; font-size: 0.92rem; letter-spacing: -0.02em; color: #fffbeb; }
+    .brand-chip img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold); }
+    .nav-pill { border: 1px solid transparent; background: transparent; color: var(--muted); font-size: 0.84rem; font-weight: 700; padding: 0.52rem 0.86rem; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: all 0.2s ease; }
+    .nav-pill:hover { color: #fff; background: rgba(255, 255, 255, 0.07); }
+    .nav-pill.active { color: #fff; background: linear-gradient(135deg, var(--crimson), var(--crimson-deep)); border-color: rgba(252, 211, 77, 0.55); box-shadow: 0 6px 20px rgba(225, 29, 72, 0.4); }
+    .dock-tools { display: flex; align-items: center; gap: 0.3rem; padding-left: 0.45rem; margin-left: 0.15rem; border-left: 1px solid var(--line-soft); flex-shrink: 0; }
+    .icon-pill { border: 1px solid var(--line); background: rgba(252, 211, 77, 0.1); color: var(--gold); font-size: 0.78rem; font-weight: 700; padding: 0.46rem 0.72rem; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background 0.2s ease; }
+    .icon-pill:hover { background: rgba(252, 211, 77, 0.22); }
+    .stage { position: relative; z-index: 2; max-width: 1080px; margin: 0 auto; padding: 7.4rem 1.4rem 4.2rem; }
+    .view { display: none; animation: liftIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .view.active { display: block; }
+    @keyframes liftIn { from { opacity: 0; transform: translateY(10px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-    .tab-badge { margin-left: auto; font-size: 0.68rem; padding: 0.14rem 0.45rem; border-radius: 6px; background: rgba(22, 163, 74, 0.26); color: #bbf7d0; border: 1px solid rgba(74, 222, 128, 0.4); }
-    .badge-red { background: rgba(220, 38, 38, 0.25); color: #fecaca; border-color: rgba(248, 113, 113, 0.45); }
-    .music-btn { margin-top: 1rem; width: 100%; padding: 0.72rem 0.85rem; border-radius: 10px; border: 1px solid rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.12); color: #fde68a; font-weight: 700; font-size: 0.84rem; cursor: pointer; transition: background 0.2s ease; }
-    .music-btn:hover { background: rgba(251, 191, 36, 0.22); }
-    .sidebar-footer { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--card-border); font-size: 0.78rem; color: var(--text-muted); text-align: center; }
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 3.4rem 1.8rem 2.8rem;
+      border-radius: 30px;
+      background: linear-gradient(160deg, rgba(16, 42, 32, 0.84), rgba(6, 16, 12, 0.9));
+      border: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+    .hero-crest { width: 92px; height: 92px; border-radius: 26px; object-fit: cover; border: 2px solid var(--gold); box-shadow: 0 12px 38px rgba(225, 29, 72, 0.35), 0 0 32px rgba(252, 211, 77, 0.22); margin-bottom: 1.25rem; }
+    .season-tag { display: inline-flex; align-items: center; gap: 0.48rem; padding: 0.36rem 0.95rem; border-radius: 999px; background: rgba(225, 29, 72, 0.18); border: 1px solid rgba(252, 211, 77, 0.45); color: #fef08a; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1.15rem; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+    h1 { font-size: clamp(2.35rem, 5.4vw, 4.35rem); font-weight: 900; line-height: 1.06; letter-spacing: -0.045em; margin-bottom: 1rem; background: linear-gradient(110deg, #ffffff 15%, #fde68a 52%, #fca5a5 92%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-sub { max-width: 620px; margin: 0 auto 1.9rem; color: var(--muted); font-size: 1.08rem; line-height: 1.65; }
 
-    .mobile-toggle { display: none; position: fixed; top: 2.6rem; left: 1rem; z-index: 60; background: var(--sidebar-bg); border: 1px solid var(--card-border); color: #fff; padding: 0.6rem 0.85rem; border-radius: 10px; font-size: 1.05rem; cursor: pointer; backdrop-filter: blur(12px); }
-    .main-content { margin-left: var(--sidebar-width); flex: 1; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 4rem 2rem 2.75rem; }
-    .tab-panel { display: none; max-width: 980px; width: 100%; margin: 0 auto; animation: fadeIn 0.22s ease; }
-    .tab-panel.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .hero { text-align: center; padding: 2rem 1rem; }
-    .hero-logo { width: 86px; height: 86px; border-radius: 20px; object-fit: cover; margin-bottom: 1.35rem; box-shadow: 0 10px 35px var(--glow); border: 2px solid rgba(251, 191, 36, 0.55); }
-    .pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.38rem 0.95rem; border-radius: 999px; background: rgba(220, 38, 38, 0.18); border: 1px solid rgba(251, 191, 36, 0.45); color: #fde68a; font-size: 0.84rem; font-weight: 700; margin-bottom: 1.35rem; }
-    .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
-    h1 { font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.04em; margin-bottom: 1.2rem; background: linear-gradient(to bottom right, #fffbeb 40%, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { font-size: 1.1rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem; line-height: 1.65; }
+    .countdown { display: inline-grid; grid-template-columns: repeat(4, minmax(66px, 84px)); gap: 0.65rem; margin-bottom: 2rem; }
+    .cd-box { padding: 0.72rem 0.45rem; border-radius: 16px; background: rgba(4, 11, 9, 0.72); border: 1px solid var(--line); }
+    .cd-num { font-size: 1.55rem; font-weight: 900; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .cd-lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-top: 0.12rem; font-weight: 700; }
 
-    .discord-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; background: linear-gradient(135deg, #dc2626, #991b1b); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.96rem; padding: 0.85rem 1.45rem; border-radius: 12px; border: 1px solid rgba(251, 191, 36, 0.35); cursor: pointer; box-shadow: 0 8px 26px var(--glow); transition: transform 0.2s ease, filter 0.2s ease; }
-    .discord-btn:hover { filter: brightness(1.1); transform: translateY(-2px); }
-    .discord-btn svg { width: 20px; height: 20px; fill: currentColor; }
-    .secondary-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.82rem 1.25rem; border-radius: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--card-border); color: var(--text-main); text-decoration: none; font-weight: 600; font-size: 0.92rem; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
-    .secondary-btn:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(251, 191, 36, 0.45); }
-    .secondary-btn.saved { border-color: rgba(251, 191, 36, 0.7); color: #fde68a; background: rgba(251, 191, 36, 0.16); }
+    .btn-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; padding: 0.9rem 1.55rem; border-radius: 14px; border: 1px solid rgba(252, 211, 77, 0.45); background: linear-gradient(135deg, var(--crimson), var(--crimson-deep)); color: #fff; font-weight: 800; font-size: 0.95rem; text-decoration: none; cursor: pointer; box-shadow: 0 10px 28px rgba(225, 29, 72, 0.36); transition: transform 0.2s ease, filter 0.2s ease; }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    .btn-gold { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.9rem 1.45rem; border-radius: 14px; border: none; background: linear-gradient(135deg, #fde047, var(--amber)); color: #05110d; font-weight: 900; font-size: 0.95rem; text-decoration: none; cursor: pointer; transition: transform 0.2s ease, filter 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.07); }
+    .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.86rem 1.25rem; border-radius: 14px; border: 1px solid var(--line-soft); background: rgba(255, 255, 255, 0.05); color: var(--ink); font-weight: 700; font-size: 0.9rem; text-decoration: none; cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease; }
+    .btn-ghost:hover { border-color: var(--line); background: rgba(255, 255, 255, 0.1); }
+    .btn-ghost.saved { border-color: rgba(252, 211, 77, 0.7); color: var(--gold); background: rgba(252, 211, 77, 0.14); }
 
-    .section-header { margin-bottom: 1.6rem; }
-    .section-header h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.4rem; color: #fef3c7; }
-    .section-header p { color: var(--text-muted); font-size: 0.98rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.2rem; }
-    .card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.55rem; backdrop-filter: blur(12px); }
-    .card h3 { font-size: 1.12rem; margin-bottom: 0.45rem; }
-    .card p { color: var(--text-muted); font-size: 0.93rem; line-height: 1.6; }
+    .head { margin-bottom: 1.5rem; }
+    .head h2 { font-size: clamp(1.75rem, 3.2vw, 2.3rem); font-weight: 900; letter-spacing: -0.03em; color: #fef3c7; margin-bottom: 0.35rem; }
+    .head p { color: var(--muted); font-size: 0.97rem; }
+    .bento { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 1.1rem; }
+    .glass-card { background: var(--glass); border: 1px solid var(--line); border-radius: 22px; padding: 1.5rem; backdrop-filter: blur(16px); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32); }
+    .glass-card h3 { font-size: 1.1rem; margin-bottom: 0.42rem; color: #fffbeb; }
+    .glass-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+    .kpi { font-size: 2.45rem; font-weight: 900; color: var(--gold); margin: 0.25rem 0 0.15rem; }
+    .row-list { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 0.85rem; }
+    .list-row { display: flex; align-items: center; justify-content: space-between; gap: 0.9rem; padding: 0.85rem 1rem; border-radius: 14px; background: rgba(4, 11, 9, 0.56); border: 1px solid var(--line-soft); }
 
-    .stat-card { border-top: 3px solid var(--accent); }
-    .stat-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #fde68a; font-weight: 700; }
-    .stat-value { font-size: 2.3rem; font-weight: 800; margin: 0.35rem 0 0.2rem; color: #fff; }
-    .saved-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.85rem; }
-    .saved-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; border-radius: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--card-border); }
+    .feature-shop { display: grid; grid-template-columns: minmax(280px, 1.05fr) 1fr; gap: 1.5rem; align-items: stretch; border-radius: 26px; overflow: hidden; background: linear-gradient(145deg, rgba(16, 44, 34, 0.9), rgba(7, 17, 13, 0.95)); border: 1px solid rgba(252, 211, 77, 0.38); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48); }
+    .feature-media { position: relative; min-height: 290px; }
+    .feature-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .price-pill { position: absolute; top: 16px; left: 16px; padding: 0.42rem 0.9rem; border-radius: 999px; background: rgba(4, 11, 9, 0.9); border: 1.5px solid var(--gold); color: var(--gold); font-weight: 900; font-size: 0.92rem; }
+    .feature-info { padding: 1.85rem; display: flex; flex-direction: column; justify-content: center; gap: 0.85rem; }
+    .explorer-path { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: #a7f3d0; background: rgba(4, 11, 9, 0.78); border: 1px solid rgba(52, 211, 153, 0.32); padding: 0.65rem 0.85rem; border-radius: 12px; }
 
-    .shop-banner { background: linear-gradient(135deg, rgba(220, 38, 38, 0.24), rgba(22, 163, 74, 0.24)); border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 18px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
-    .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.4rem; }
-    .product-card { background: linear-gradient(180deg, rgba(20, 44, 34, 0.92), rgba(9, 20, 15, 0.96)); border: 1px solid rgba(251, 191, 36, 0.38); border-radius: 20px; overflow: hidden; box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45); transition: transform 0.22s ease, border-color 0.22s ease; }
-    .product-card:hover { transform: translateY(-4px); border-color: rgba(251, 191, 36, 0.72); }
-    .product-media { position: relative; }
-    .product-img { width: 100%; height: 220px; object-fit: cover; display: block; border-bottom: 1px solid var(--card-border); }
-    .price-badge { position: absolute; top: 14px; right: 14px; background: rgba(7, 18, 14, 0.9); border: 1px solid rgba(251, 191, 36, 0.7); color: #fde68a; font-weight: 800; font-size: 0.9rem; padding: 0.38rem 0.8rem; border-radius: 999px; }
-    .product-body { padding: 1.5rem; }
-    .product-tag { display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.24rem 0.62rem; border-radius: 6px; background: rgba(251, 191, 36, 0.16); color: #fde68a; margin-bottom: 0.7rem; }
-    .rbx-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; background: linear-gradient(135deg, #fbbf24, #d97706); color: #07120e; text-decoration: none; font-weight: 800; font-size: 0.96rem; padding: 0.88rem 1.35rem; border-radius: 12px; transition: transform 0.2s ease, filter 0.2s ease; }
-    .rbx-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
-    .product-actions { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.25rem; }
+    .modal-bg { display: none; position: fixed; inset: 0; z-index: 120; background: rgba(2, 6, 5, 0.85); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 1.2rem; }
+    .modal-bg.open { display: flex; }
+    .sim-screen { width: 100%; max-width: 560px; border-radius: 24px; background: #07080d; border: 1px solid var(--line); padding: 2.6rem 1.8rem; text-align: center; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75); }
+    .sim-bar-bg { width: 100%; max-width: 340px; height: 9px; margin: 1.2rem auto 1.5rem; border-radius: 999px; background: #181c2c; overflow: hidden; }
+    .sim-bar-fill { width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #5865F2, #38bdf8); transition: width 0.08s linear; }
 
-    .shame-card { border-color: rgba(248, 113, 113, 0.45); background: linear-gradient(180deg, rgba(48, 16, 20, 0.78), rgba(18, 12, 16, 0.88)); }
-    .shame-pill { display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.22rem 0.6rem; border-radius: 6px; background: rgba(220, 38, 38, 0.25); color: #fecaca; border: 1px solid rgba(248, 113, 113, 0.45); margin-bottom: 0.6rem; }
-    .faq-list { display: flex; flex-direction: column; gap: 0.85rem; }
-    .faq-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 1.2rem 1.4rem; }
-    .faq-item summary { font-size: 1.02rem; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .member-row { display: flex; align-items: center; gap: 1rem; }
+    .avatar { width: 56px; height: 56px; border-radius: 16px; object-fit: cover; border: 1.5px solid var(--gold); flex-shrink: 0; }
+    .role-chip { display: inline-block; margin-top: 0.25rem; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(225, 29, 72, 0.24); color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.4); }
+    .input-field { background: rgba(4, 11, 9, 0.82); border: 1px solid var(--line); color: #fff; padding: 0.78rem 0.95rem; border-radius: 12px; font-size: 0.92rem; flex: 1; min-width: 190px; outline: none; }
+    .shame-card { border-color: rgba(248, 113, 113, 0.45); background: linear-gradient(180deg, rgba(52, 14, 22, 0.8), rgba(14, 10, 14, 0.9)); }
+    .faq-item { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; padding: 1.15rem 1.35rem; margin-bottom: 0.8rem; }
+    .faq-item summary { font-weight: 800; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
     .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary::after { content: '+'; font-size: 1.25rem; color: #fde68a; }
+    .faq-item summary::after { content: '+'; color: var(--gold); font-size: 1.25rem; }
     .faq-item[open] summary::after { content: '−'; }
-    .faq-item p, .faq-item ul { color: var(--text-muted); font-size: 0.93rem; line-height: 1.65; margin-top: 0.8rem; }
+    .faq-item p, .faq-item ul { margin-top: 0.75rem; color: var(--muted); font-size: 0.92rem; line-height: 1.65; }
     .faq-item ul { padding-left: 1.2rem; }
-    .role-group { margin-bottom: 2rem; }
-    .role-title { font-size: 0.84rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #fde68a; margin-bottom: 0.95rem; }
-    .member-card { display: flex; align-items: center; gap: 1rem; }
-    .avatar { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; border: 1px solid rgba(251, 191, 36, 0.35); flex-shrink: 0; }
-    .role-pill { display: inline-block; margin-top: 0.25rem; font-size: 0.74rem; font-weight: 700; padding: 0.18rem 0.58rem; border-radius: 6px; background: rgba(220, 38, 38, 0.25); color: #fecaca; }
+    footer { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 3.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line-soft); }
 
-    @media (max-width: 820px) {
-      .mobile-toggle { display: block; }
-      .sidebar { transform: translateX(-100%); padding-top: 5.5rem; }
-      .sidebar.open { transform: translateX(0); }
-      .main-content { margin-left: 0; padding-top: 5.75rem; }
+    @media (max-width: 780px) {
+      .feature-shop { grid-template-columns: 1fr; }
+      .dock-wrap { top: auto; bottom: 12px; }
+      .brand-chip { display: none; }
+      .stage { padding: 4.5rem 1rem 6rem; }
     }
   </style>
 </head>
 <body>
 
   <div class="light-strand" id="light-strand" aria-hidden="true"></div>
-  <canvas id="bg-canvas"></canvas>
-  <div id="mouse-glow"></div>
+  <canvas id="snow-canvas"></canvas>
+  <div id="aurora-cursor"></div>
   <audio id="bg-music" src="christmas.mp3" loop preload="auto"></audio>
-  <button class="mobile-toggle" id="menu-btn">&#9776; Menu</button>
 
-  <aside class="sidebar" id="sidebar">
-    <div class="logo">
-      <img src="logo.png" alt="Apex Assets Logo" class="logo-img" />
-      <span>Apex Assets &#127876;</span>
-    </div>
-    <div class="tab-list">
-      <button class="tab-btn active" data-tab="home">&#127968; Home</button>
-      <button class="tab-btn" data-tab="control">&#127899;&#65039; Control Center</button>
-      <button class="tab-btn" data-tab="shop">&#127873; Shop <span class="tab-badge">150 RBX</span></button>
-      <button class="tab-btn" data-tab="scammers">&#128683; Hall of Fame <span class="tab-badge badge-red">Alerts</span></button>
-      <button class="tab-btn" data-tab="discord">&#128172; Discord Server</button>
-      <button class="tab-btn" data-tab="about">&#8505;&#65039; Info / About Us</button>
-      <button class="tab-btn" data-tab="team">&#128081; Team</button>
-      <button class="tab-btn" data-tab="faq">&#10067; FAQ</button>
-    </div>
-    <button type="button" class="music-btn" id="music-toggle">&#127925; Play Holiday Music</button>
-    <div class="sidebar-footer">&copy; 2026 Apex Assets</div>
-  </aside>
+  <header class="dock-wrap">
+    <nav class="dock" aria-label="Main navigation">
+      <div class="brand-chip">
+        <img src="logo.png" alt="Apex Assets" />
+        <span>Apex Assets</span>
+      </div>
+      <button class="nav-pill active" data-view="home">Home</button>
+      <button class="nav-pill" data-view="shop">Shop</button>
+      <button class="nav-pill" data-view="control">Control Center</button>
+      <button class="nav-pill" data-view="scammers">Hall of Fame</button>
+      <button class="nav-pill" data-view="discord">Discord</button>
+      <button class="nav-pill" data-view="team">Team</button>
+      <button class="nav-pill" data-view="about">About</button>
+      <button class="nav-pill" data-view="faq">FAQ</button>
+      <div class="dock-tools">
+        <button type="button" class="icon-pill" id="lights-toggle" title="Cycle string lights">Lights: Multi</button>
+        <button type="button" class="icon-pill" id="music-toggle" title="Play or pause holiday music">Music: Off</button>
+      </div>
+    </nav>
+  </header>
 
-  <main class="main-content">
+  <main class="stage">
 
-    <section id="tab-home" class="tab-panel active">
-      <div class="hero">
-        <div><img src="logo.png" alt="Apex Assets" class="hero-logo" /></div>
-        <div class="pill"><span class="pill-dot"></span> Christmas Edition · Resource Hub</div>
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <img src="logo.png" alt="Apex Assets Crest" class="hero-crest" />
+        <div><span class="season-tag"><span class="live-dot"></span> Winter 2026 Drop · Official Hub</span></div>
         <h1>Elevate Your Projects with Apex Assets</h1>
-        <p>Join our official Discord server to access curated assets, templates, exclusive holiday drops, and a fast-growing community of creators.</p>
-        <a href="#" class="discord-btn invite-link" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 127.14 96.36" aria-hidden="true">
-            <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
-          </svg>
-          Join Apex Assets Discord
-        </a>
+        <p class="hero-sub">Hand-built Roblox Studio scripts, live in-browser previews, and holiday drops straight from Kyle, Tanmay, and robloxdev.</p>
+
+        <div class="countdown" aria-label="Countdown to Christmas Day">
+          <div class="cd-box"><div class="cd-num" id="cd-days">00</div><div class="cd-lbl">Days</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-hours">00</div><div class="cd-lbl">Hours</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-mins">00</div><div class="cd-lbl">Mins</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-secs">00</div><div class="cd-lbl">Secs</div></div>
+        </div>
+
+        <div class="btn-row">
+          <a href="#" class="btn-primary invite-link" target="_blank" rel="noopener noreferrer">Join Apex Assets Discord</a>
+          <button type="button" class="btn-gold" data-jump="shop">Browse Holiday Shop</button>
+          <button type="button" class="btn-ghost" id="copy-invite-btn">Copy Invite</button>
+        </div>
       </div>
     </section>
 
-    <section id="tab-control" class="tab-panel">
-      <div class="section-header">
+    <section id="view-shop" class="view">
+      <div class="head">
+        <h2>Winter Marketplace</h2>
+        <p>Preview scripts live before buying via Roblox Gamepass, then claim your .rbxm in Discord.</p>
+      </div>
+      <div class="feature-shop">
+        <div class="feature-media">
+          <img src="logov2.png" alt="LoadingScreen v1" />
+          <span class="price-pill">150 RBX</span>
+        </div>
+        <div class="feature-info">
+          <span class="season-tag" style="align-self: flex-start; margin: 0;">Featured Studio Script</span>
+          <h3 style="font-size: 1.75rem; font-weight: 900;">LoadingScreen v1</h3>
+          <p style="color: var(--muted); line-height: 1.6;">Animated dark-mode loading screen with live percentage counter, rounded progress bar, and smooth fade-out transition.</p>
+          <div class="explorer-path">game &gt; ReplicatedFirst &gt; ApexLoadingScreen (LocalScript)</div>
+          <div class="btn-row" style="justify-content: flex-start; margin-top: 0.35rem;">
+            <a href="#" class="btn-gold gamepass-link" target="_blank" rel="noopener noreferrer">Buy Now — 150 RBX</a>
+            <button type="button" class="btn-primary" id="open-sim-btn">Preview Live</button>
+            <button type="button" class="btn-ghost save-toggle" data-id="loadingscreen-v1">Save Item</button>
+            <a href="#" class="btn-ghost invite-link" target="_blank" rel="noopener noreferrer">Claim in Discord</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-control" class="view">
+      <div class="head">
         <h2>Control Center</h2>
-        <p>Overview of published listings, active creators, and your saved items.</p>
+        <p>Live snapshot of published listings, active creators, saved items, and recent drops.</p>
       </div>
-      <div class="grid" style="margin-bottom: 1.4rem;">
-        <div class="card stat-card">
-          <div class="stat-label">Published Listings</div>
-          <div class="stat-value" id="stat-listings">1</div>
-          <p>Live items ready in the Shop</p>
+      <div class="bento" style="margin-bottom: 1.2rem;">
+        <div class="glass-card"><div class="cd-lbl">Published Listings</div><div class="kpi" id="stat-listings">1</div><p>Active items in the Shop</p></div>
+        <div class="glass-card"><div class="cd-lbl">Creators</div><div class="kpi" id="stat-creators" style="color: var(--mint);">3</div><p>Kyle, Tanmay &amp; robloxdev</p></div>
+        <div class="glass-card"><div class="cd-lbl">Saved Items</div><div class="kpi" id="stat-saved" style="color: #fda4af;">0</div><p>Bookmarked on this device</p></div>
+      </div>
+      <div class="bento">
+        <div class="glass-card">
+          <h3>Published Listings</h3>
+          <div class="row-list" id="published-listings"></div>
         </div>
-        <div class="card stat-card" style="border-top-color: #22c55e;">
-          <div class="stat-label">Creators</div>
-          <div class="stat-value" id="stat-creators">3</div>
-          <p>Kyle, Tanmay &amp; robloxdev</p>
-        </div>
-        <div class="card stat-card" style="border-top-color: #fbbf24;">
-          <div class="stat-label">Saved Items</div>
-          <div class="stat-value" id="stat-saved">0</div>
-          <p>Bookmarked in this browser</p>
+        <div class="glass-card">
+          <h3>Saved Items</h3>
+          <div class="row-list" id="saved-items-list"></div>
         </div>
       </div>
-      <div class="card" style="margin-bottom: 1.2rem;">
-        <h3>All Published Listings</h3>
-        <div class="saved-list" id="published-listings"></div>
-      </div>
-      <div class="card">
-        <h3>Your Saved Items</h3>
-        <div class="saved-list" id="saved-items-list"></div>
-      </div>
-    </section>
-
-    <section id="tab-shop" class="tab-panel">
-      <div class="shop-banner">
-        <div>
-          <h2 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.25rem;">Apex Assets Holiday Shop</h2>
-          <p style="color: var(--text-muted); font-size: 0.94rem;">Pay via Roblox Gamepass, bookmark items to your Control Center, and claim your .rbxm in Discord.</p>
-        </div>
-        <span class="product-tag" style="margin: 0; font-size: 0.8rem;">Christmas Drop</span>
-      </div>
-      <div class="shop-grid">
-        <div class="product-card">
-          <div class="product-media">
-            <img src="logov2.png" alt="LoadingScreen v1" class="product-img" />
-            <span class="price-badge">150 RBX</span>
-          </div>
-          <div class="product-body">
-            <span class="product-tag">Roblox Studio Script</span>
-            <h3 style="font-size: 1.4rem; margin-bottom: 0.45rem;">LoadingScreen v1</h3>
-            <p style="color: var(--text-muted); font-size: 0.94rem; line-height: 1.6;">
-              Smooth, custom-animated dark-mode loading screen with live percentage progress bar and fade-out transition. Drag-and-drop into ReplicatedFirst.
-            </p>
-            <div class="product-actions">
-              <a href="#" class="rbx-btn gamepass-link" target="_blank" rel="noopener noreferrer">Buy Now — 150 RBX</a>
-              <button type="button" class="secondary-btn save-toggle" data-id="loadingscreen-v1">Save Item</button>
-              <a href="#" class="secondary-btn invite-link" target="_blank" rel="noopener noreferrer">Claim File in Discord</a>
-            </div>
-          </div>
+      <div class="glass-card" style="margin-top: 1.1rem;">
+        <h3>Recent Drop Log</h3>
+        <div class="row-list">
+          <div class="list-row"><strong>Winter Redesign &amp; Floating Dock</strong><span style="color: var(--gold); font-size: 0.82rem;">Dec 2026</span></div>
+          <div class="list-row"><strong>LoadingScreen v1 Released (150 RBX)</strong><span style="color: var(--mint); font-size: 0.82rem;">Live</span></div>
         </div>
       </div>
     </section>
-    <section id="tab-scammers" class="tab-panel">
-      <div class="section-header">
+    <section id="view-scammers" class="view">
+      <div class="head">
         <h2>Hall of Fame</h2>
-        <p>Public scam-attempt log so creators and buyers know who tried to scam Apex Assets.</p>
+        <p>Verified log of users who attempted to scam Apex Assets.</p>
       </div>
-      <div class="grid" id="scammer-grid">
-        <div class="card shame-card">
-          <span class="shame-pill">Logged Entry Template</span>
-          <h3>No Verified Entries Yet</h3>
-          <p>When someone attempts a fake receipt, chargeback, or asset leak, add their username, date, and reason right here to warn the community.</p>
+      <div class="bento">
+        <div class="glass-card shame-card">
+          <span class="role-chip" style="margin-bottom: 0.65rem;">Entry Slot Ready</span>
+          <h3>No Confirmed Scammers Logged</h3>
+          <p>Fake Gamepass receipts, chargeback attempts, or leaked .rbxm redistributions get recorded here with username and date.</p>
         </div>
       </div>
     </section>
 
-    <section id="tab-discord" class="tab-panel">
-      <div class="section-header">
+    <section id="view-discord" class="view">
+      <div class="head">
         <h2>Official Discord Server</h2>
-        <p>Connect with the community, grab free &amp; premium releases, and get support.</p>
+        <p>Claim purchased files, catch holiday giveaways, and chat with the crew.</p>
       </div>
-      <div class="grid" style="margin-bottom: 1.5rem;">
-        <div class="card"><h3>&#9889; Instant Asset Access</h3><p>Browse organized channels filled with templates, packs, and tools ready for your projects.</p></div>
-        <div class="card"><h3>&#128172; Active Community</h3><p>Share what you're building, ask for help, and chat directly with other creators and staff.</p></div>
-        <div class="card"><h3>&#127873; Drops &amp; Giveaways</h3><p>Stay tuned for regular community events, exclusive holiday drops, and member-only perks.</p></div>
+      <div class="bento" style="margin-bottom: 1.2rem;">
+        <div class="glass-card"><h3>Asset Delivery</h3><p>Show your Roblox Gamepass purchase to receive your .rbxm file right away.</p></div>
+        <div class="glass-card"><h3>Holiday Giveaways</h3><p>Seasonal drops, community polls, and early script previews for active members.</p></div>
+        <div class="glass-card"><h3>Direct Help</h3><p>Fast setup help if you run into any issue inside Roblox Studio.</p></div>
       </div>
-      <div class="card" style="text-align: center; padding: 2.2rem;">
-        <h3 style="font-size: 1.45rem; margin-bottom: 0.5rem;">Ready to Jump In?</h3>
-        <p style="margin-bottom: 1.35rem;">Click below to accept your invite to the Apex Assets Discord server.</p>
-        <a href="#" class="discord-btn invite-link" target="_blank" rel="noopener noreferrer">Join Discord Server</a>
-      </div>
-    </section>
-
-    <section id="tab-about" class="tab-panel">
-      <div class="section-header">
-        <h2>About Apex Assets</h2>
-        <p>Learn more about what we're building and our mission for creators.</p>
-      </div>
-      <div class="card" style="margin-bottom: 1.2rem;">
-        <h3>Who We Are</h3>
-        <p>Apex Assets is a dedicated resource hub and community founded to give creators, developers, and designers easy access to high-quality assets without the clutter.</p>
-      </div>
-      <div class="grid">
-        <div class="card"><h3>Quality First</h3><p>Every asset pack and release is curated and tested so you spend less time searching and more time building.</p></div>
-        <div class="card"><h3>Built Around Community</h3><p>Our Discord server is the heart of Apex Assets—suggestions from members shape upcoming releases.</p></div>
+      <div class="glass-card" style="text-align: center; padding: 2.2rem;">
+        <h3 style="font-size: 1.45rem; margin-bottom: 0.5rem;">Jump Into the Server</h3>
+        <p style="margin-bottom: 1.25rem;">Use the official invite below to join Apex Assets on Discord.</p>
+        <a href="#" class="btn-primary invite-link" target="_blank" rel="noopener noreferrer">Open Discord Invite</a>
       </div>
     </section>
 
-    <section id="tab-team" class="tab-panel">
-      <div class="section-header">
+    <section id="view-team" class="view">
+      <div class="head">
         <h2>Meet the Team</h2>
-        <p>The people running and growing Apex Assets.</p>
+        <p>Owners and staff behind Apex Assets.</p>
       </div>
-      <div class="role-group">
-        <div class="role-title">&#128081; Owners</div>
-        <div class="grid">
-          <div class="card member-card">
-            <img src="kyle.png.gif" alt="Kyle" class="avatar" />
-            <div><h3>Kyle</h3><p style="font-size: 0.85rem;">Founder &amp; Lead Management</p><span class="role-pill">Owner</span></div>
-          </div>
-          <div class="card member-card">
-            <img src="tanmay.png" alt="Tanmay" class="avatar" />
-            <div><h3>Tanmay</h3><p style="font-size: 0.85rem;">Co-Founder &amp; Operations</p><span class="role-pill">Owner</span></div>
-          </div>
+      <div class="bento" style="margin-bottom: 1.2rem;">
+        <div class="glass-card member-row">
+          <img src="kyle.png.gif" alt="Kyle" class="avatar" />
+          <div><h3>Kyle</h3><p style="font-size: 0.85rem;">Founder &amp; Lead Management</p><span class="role-chip">Owner</span></div>
+        </div>
+        <div class="glass-card member-row">
+          <img src="tanmay.png" alt="Tanmay" class="avatar" />
+          <div><h3>Tanmay</h3><p style="font-size: 0.85rem;">Co-Founder &amp; Operations</p><span class="role-chip">Owner</span></div>
+        </div>
+        <div class="glass-card member-row">
+          <img src="robloxdev.png" alt="robloxdev" class="avatar" />
+          <div><h3>robloxdev</h3><p style="font-size: 0.85rem;">Server Administration</p><span class="role-chip">Admin</span></div>
         </div>
       </div>
-      <div class="role-group">
-        <div class="role-title">&#128737;&#65039; Admins</div>
-        <div class="grid">
-          <div class="card member-card">
-            <img src="robloxdev.png" alt="robloxdev" class="avatar" />
-            <div><h3>robloxdev</h3><p style="font-size: 0.85rem;">Server Administration</p><span class="role-pill">Admin</span></div>
-          </div>
+      <div class="glass-card">
+        <h3>Verify Official Staff</h3>
+        <p style="margin-bottom: 0.85rem;">Type a name to confirm whether they are on the official Apex Assets team.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;">
+          <input type="text" id="verify-input" class="input-field" placeholder="Check name (e.g. Kyle, Tanmay, robloxdev)" />
+          <button type="button" class="btn-gold" id="verify-btn">Check Staff</button>
+          <span id="verify-result" style="font-size: 0.9rem; font-weight: 700;"></span>
         </div>
       </div>
     </section>
 
-    <section id="tab-faq" class="tab-panel">
-      <div class="section-header">
+    <section id="view-about" class="view">
+      <div class="head">
+        <h2>About Apex Assets</h2>
+        <p>Clean, drag-and-drop Roblox Studio resources without the bloat.</p>
+      </div>
+      <div class="bento">
+        <div class="glass-card"><h3>Built for Speed</h3><p>Every script is packaged as a single .rbxm drop-in so you can install it in seconds and keep building your game.</p></div>
+        <div class="glass-card"><h3>Community Guided</h3><p>Members in our Discord suggest upcoming packs, UI styles, and seasonal drops.</p></div>
+      </div>
+    </section>
+
+    <section id="view-faq" class="view">
+      <div class="head">
         <h2>Frequently Asked Questions</h2>
-        <p>How Apex Assets works, where to find everything, and how to report any problems.</p>
+        <p>How the site works, where everything lives, and how to report problems to Kyle.</p>
       </div>
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>How does this website work?</summary>
-          <p>Pick an item in the Shop tab, purchase its linked Roblox Gamepass, save items to your Control Center, and join Discord to receive your .rbxm file.</p>
-        </details>
-        <details class="faq-item" open>
-          <summary>Where do I find everything?</summary>
-          <ul>
-            <li><strong>Control Center:</strong> Published listings, creator count, and your saved items.</li>
-            <li><strong>Shop:</strong> Roblox Studio scripts with RBX pricing and Gamepass checkout links.</li>
-            <li><strong>Hall of Fame:</strong> Logged scam attempts to warn the community.</li>
-            <li><strong>Team:</strong> Owners (Kyle &amp; Tanmay) and Admin (robloxdev).</li>
-          </ul>
-        </details>
-        <details class="faq-item" open>
-          <summary>What if I find a bug or run into a problem?</summary>
-          <p>Report any bugs, broken links, or missing files directly to Kyle inside the Apex Assets Discord server.</p>
-          <div style="margin-top: 1rem;">
-            <a href="#" class="discord-btn invite-link" target="_blank" rel="noopener noreferrer">Report a Problem to Kyle</a>
-          </div>
-        </details>
-      </div>
+      <details class="faq-item" open>
+        <summary>How does this website work?</summary>
+        <p>Preview an asset in the Shop, buy its linked Roblox Gamepass, save favorites to your Control Center, and join Discord to claim your .rbxm file.</p>
+      </details>
+      <details class="faq-item" open>
+        <summary>Where do I find everything?</summary>
+        <ul>
+          <li><strong>Top Dock:</strong> Switch between Home, Shop, Control Center, Hall of Fame, Discord, Team, About, and FAQ.</li>
+          <li><strong>Dock Right Side:</strong> Toggle the top string lights (Multi / Warm / Off) and holiday music.</li>
+        </ul>
+      </details>
+      <details class="faq-item" open>
+        <summary>How do I report a bug or problem?</summary>
+        <p>Report any problem, broken link, or missing file straight to Kyle in the Apex Assets Discord server.</p>
+        <div style="margin-top: 0.95rem;">
+          <a href="#" class="btn-primary invite-link" target="_blank" rel="noopener noreferrer">Report a Problem to Kyle</a>
+        </div>
+      </details>
     </section>
 
+    <footer>&copy; 2026 Apex Assets · Holiday Edition</footer>
   </main>
+
+  <div class="modal-bg" id="sim-modal" role="dialog" aria-modal="true" aria-label="LoadingScreen v1 live preview">
+    <div class="sim-screen">
+      <div style="font-size: 1.9rem; font-weight: 900; letter-spacing: 0.06em; color: #f8fafc;">APEX ASSETS</div>
+      <div id="sim-status" style="margin-top: 0.5rem; color: #94a3b8; font-size: 0.92rem;">Loading game assets... 0%</div>
+      <div class="sim-bar-bg"><div class="sim-bar-fill" id="sim-fill"></div></div>
+      <div class="btn-row">
+        <button type="button" class="btn-gold" id="sim-replay">Replay</button>
+        <button type="button" class="btn-ghost" id="sim-close">Close</button>
+      </div>
+    </div>
+  </div>
   <script>
     const proto = ['h','t','t','p','s',':','/','/'].join('');
     const inviteUrl = proto + ['d','i','s','c','o','r','d','.','g','g','/','H','J','9','b','z','D','w','k','f','S'].join('');
     const gamepassUrl = proto + ['w','w','w','.','r','o','b','l','o','x','.','c','o','m','/','g','a','m','e','-','p','a','s','s','/','2','1','2','6','4','6','8','8','9','7','/','L','o','a','d','i','n','g','S','c','r','e','e','n','-','v','1'].join('');
 
-    document.querySelectorAll('.invite-link').forEach(link => { link.href = inviteUrl; });
-    document.querySelectorAll('.gamepass-link').forEach(link => { link.href = gamepassUrl; });
+    document.querySelectorAll('.invite-link').forEach(a => { a.href = inviteUrl; });
+    document.querySelectorAll('.gamepass-link').forEach(a => { a.href = gamepassUrl; });
 
+    function switchView(name) {
+      document.querySelectorAll('.nav-pill').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav-pill').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+    document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => switchView(b.dataset.jump)));
+
+    document.getElementById('copy-invite-btn').addEventListener('click', function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(inviteUrl);
+      this.textContent = 'Copied Invite!';
+      setTimeout(() => { this.textContent = 'Copy Invite'; }, 1800);
+    });
+
+    const lightModes = ['multi', 'warm', 'off'];
+    let lightIdx = 0;
     function buildLights() {
       const strand = document.getElementById('light-strand');
+      const mode = lightModes[lightIdx];
+      strand.classList.toggle('off', mode === 'off');
+      if (mode === 'off') return;
       const w = window.innerWidth;
-      const festoons = Math.max(4, Math.round(w / 240));
+      const festoons = Math.max(4, Math.round(w / 230));
       const segW = w / festoons;
       let d = 'M0,4';
       for (let i = 0; i < festoons; i++) {
-        const x1 = i * segW, x2 = (i + 1) * segW;
-        d += ' Q' + ((x1 + x2) / 2).toFixed(1) + ',34 ' + x2.toFixed(1) + ',4';
+        d += ' Q' + ((i + 0.5) * segW).toFixed(1) + ',32 ' + ((i + 1) * segW).toFixed(1) + ',4';
       }
-      let html = '<svg class="light-wire" viewBox="0 0 ' + w + ' 42" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="#10291e" stroke-width="2.4"/></svg>';
-      const palette = [
-        ['#ff4d4d', 'rgba(255,77,77,0.45)'],
-        ['#ffe8a3', 'rgba(255,220,120,0.48)'],
-        ['#34d399', 'rgba(52,211,153,0.42)'],
-        ['#fbbf24', 'rgba(251,191,36,0.46)'],
-        ['#60a5fa', 'rgba(96,165,250,0.4)']
-      ];
-      let idx = 0;
+      const palette = mode === 'warm'
+        ? [['#ffe9a8', 'rgba(255,220,120,0.48)'], ['#ffd166', 'rgba(255,209,102,0.44)']]
+        : [['#ff4d6d', 'rgba(255,77,109,0.45)'], ['#ffe9a8', 'rgba(255,220,120,0.48)'], ['#34d399', 'rgba(52,211,153,0.42)'], ['#fbbf24', 'rgba(251,191,36,0.46)'], ['#60a5fa', 'rgba(96,165,250,0.4)']];
+      let html = '<svg class="light-wire" viewBox="0 0 ' + w + ' 40" preserveAspectRatio="none"><path d="' + d + '" fill="none" stroke="#0d261c" stroke-width="2.4"/></svg>';
+      let n = 0;
       for (let i = 0; i < festoons; i++) {
         for (const t of [0.18, 0.5, 0.82]) {
           const x = (i + t) * segW;
-          const y = (1 - t) * (1 - t) * 4 + 2 * (1 - t) * t * 34 + t * t * 4;
-          const [c, g] = palette[idx % palette.length];
+          const y = (1 - t) * (1 - t) * 4 + 2 * (1 - t) * t * 32 + t * t * 4;
+          const [c, g] = palette[n % palette.length];
           const tilt = ((t - 0.5) * -14).toFixed(1);
-          html += '<div class="bulb-unit" style="left:' + x.toFixed(1) + 'px;top:' + (y - 1).toFixed(1) + 'px;transform:translateX(-50%) rotate(' + tilt + 'deg);--c:' + c + ';--g:' + g + ';--d:' + (2.1 + (idx % 4) * 0.55).toFixed(2) + 's;--delay:-' + ((idx * 0.43) % 3).toFixed(2) + 's"><div class="bulb-socket"></div><div class="bulb-glass"></div></div>';
-          idx++;
+          html += '<div class="bulb-unit" style="left:' + x.toFixed(1) + 'px;top:' + (y - 1).toFixed(1) + 'px;transform:translateX(-50%) rotate(' + tilt + 'deg);--c:' + c + ';--g:' + g + ';--d:' + (2 + (n % 4) * 0.5).toFixed(2) + 's;--delay:-' + ((n * 0.4) % 3).toFixed(2) + 's"><div class="bulb-socket"></div><div class="bulb-glass"></div></div>';
+          n++;
         }
       }
       strand.innerHTML = html;
     }
+    document.getElementById('lights-toggle').addEventListener('click', function () {
+      lightIdx = (lightIdx + 1) % lightModes.length;
+      const labels = { multi: 'Lights: Multi', warm: 'Lights: Warm', off: 'Lights: Off' };
+      this.textContent = labels[lightModes[lightIdx]];
+      buildLights();
+    });
     buildLights();
+
+    function updateCountdown() {
+      const target = new Date('2026-12-25T00:00:00Z').getTime();
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const listings = [{ id: 'loadingscreen-v1', title: 'LoadingScreen v1', price: '150 RBX', creator: 'Kyle' }];
+    const creators = { kyle: 'Owner', tanmay: 'Owner', robloxdev: 'Admin' };
+    let savedIds = JSON.parse(localStorage.getItem('apex_saved') || '[]');
+    function renderControl() {
+      document.getElementById('stat-listings').textContent = listings.length;
+      document.getElementById('stat-creators').textContent = Object.keys(creators).length;
+      document.getElementById('stat-saved').textContent = savedIds.length;
+      document.getElementById('published-listings').innerHTML = listings.map(i => '<div class="list-row"><strong>' + i.title + '</strong><span style="color:var(--gold);font-weight:800;">' + i.price + '</span></div>').join('');
+      const matched = listings.filter(i => savedIds.includes(i.id));
+      document.getElementById('saved-items-list').innerHTML = matched.length
+        ? matched.map(i => '<div class="list-row"><strong>' + i.title + '</strong><button type="button" class="btn-ghost" onclick="toggleSave(\'' + i.id + '\')">Remove</button></div>').join('')
+        : '<p>No saved items yet. Bookmark an item in the Shop tab.</p>';
+      document.querySelectorAll('.save-toggle').forEach(btn => {
+        const on = savedIds.includes(btn.dataset.id);
+        btn.classList.toggle('saved', on);
+        btn.textContent = on ? 'Saved' : 'Save Item';
+      });
+    }
+    function toggleSave(id) {
+      savedIds = savedIds.includes(id) ? savedIds.filter(x => x !== id) : savedIds.concat(id);
+      localStorage.setItem('apex_saved', JSON.stringify(savedIds));
+      renderControl();
+    }
+    document.querySelectorAll('.save-toggle').forEach(b => b.addEventListener('click', () => toggleSave(b.dataset.id)));
+    renderControl();
+
+    let simTimer = null;
+    function runSim() {
+      clearInterval(simTimer);
+      let pct = 0;
+      const fill = document.getElementById('sim-fill');
+      const status = document.getElementById('sim-status');
+      fill.style.width = '0%';
+      status.textContent = 'Loading game assets... 0%';
+      simTimer = setInterval(() => {
+        pct += 2;
+        fill.style.width = pct + '%';
+        status.textContent = pct >= 100 ? 'Ready!' : 'Loading game assets... ' + pct + '%';
+        if (pct >= 100) clearInterval(simTimer);
+      }, 35);
+    }
+    document.getElementById('open-sim-btn').addEventListener('click', () => { document.getElementById('sim-modal').classList.add('open'); runSim(); });
+    document.getElementById('sim-replay').addEventListener('click', runSim);
+    document.getElementById('sim-close').addEventListener('click', () => { clearInterval(simTimer); document.getElementById('sim-modal').classList.remove('open'); });
+
+    document.getElementById('verify-btn').addEventListener('click', () => {
+      const q = document.getElementById('verify-input').value.trim().toLowerCase();
+      const out = document.getElementById('verify-result');
+      if (creators[q]) { out.style.color = '#34d399'; out.textContent = 'Verified Official ' + creators[q]; }
+      else { out.style.color = '#fca5a5'; out.textContent = 'Not listed as official staff'; }
+    });
 
     const audio = document.getElementById('bg-music');
     const musicBtn = document.getElementById('music-toggle');
     audio.volume = 0.4;
-    function syncMusicLabel() {
-      musicBtn.textContent = audio.paused ? '🎵 Play Holiday Music' : '🔇 Pause Holiday Music';
-    }
     musicBtn.addEventListener('click', () => {
       if (audio.paused) {
-        audio.play().then(syncMusicLabel).catch(() => {
-          musicBtn.textContent = '⚠️ Missing christmas.mp3';
-        });
+        audio.play().then(() => { musicBtn.textContent = 'Music: On'; }).catch(() => { musicBtn.textContent = 'No MP3'; });
       } else {
         audio.pause();
-        syncMusicLabel();
+        musicBtn.textContent = 'Music: Off';
       }
     });
 
-    const listings = [
-      { id: 'loadingscreen-v1', title: 'LoadingScreen v1', price: '150 RBX', creator: 'Kyle', category: 'Roblox Studio Script' }
-    ];
-    const creators = ['Kyle', 'Tanmay', 'robloxdev'];
-
-    let savedIds = JSON.parse(localStorage.getItem('apex_saved') || '[]');
-    function renderControlCenter() {
-      document.getElementById('stat-listings').textContent = listings.length;
-      document.getElementById('stat-creators').textContent = creators.length;
-      document.getElementById('stat-saved').textContent = savedIds.length;
-
-      document.getElementById('published-listings').innerHTML = listings.map(item =>
-        '<div class="saved-row"><div><strong>' + item.title + '</strong><div style="font-size:0.82rem;color:#cbd5e1;">' + item.category + ' · By ' + item.creator + '</div></div><span style="color:#fde68a;font-weight:800;">' + item.price + '</span></div>'
-      ).join('');
-
-      const savedBox = document.getElementById('saved-items-list');
-      const matched = listings.filter(item => savedIds.includes(item.id));
-      savedBox.innerHTML = matched.length
-        ? matched.map(item => '<div class="saved-row"><span><strong>' + item.title + '</strong> (' + item.price + ')</span><button type="button" class="secondary-btn" onclick="toggleSave(\'' + item.id + '\')">Remove</button></div>').join('')
-        : '<p style="color:#cbd5e1;font-size:0.9rem;">No saved items yet. Click "Save Item" in the Shop tab.</p>';
-
-      document.querySelectorAll('.save-toggle').forEach(btn => {
-        const isSaved = savedIds.includes(btn.dataset.id);
-        btn.classList.toggle('saved', isSaved);
-        btn.textContent = isSaved ? 'Saved in Control Center' : 'Save Item';
-      });
-    }
-
-    function toggleSave(id) {
-      savedIds = savedIds.includes(id) ? savedIds.filter(x => x !== id) : savedIds.concat(id);
-      localStorage.setItem('apex_saved', JSON.stringify(savedIds));
-      renderControlCenter();
-    }
-    document.querySelectorAll('.save-toggle').forEach(btn => {
-      btn.addEventListener('click', () => toggleSave(btn.dataset.id));
-    });
-    renderControlCenter();
-
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const tabPanels = document.querySelectorAll('.tab-panel');
-    const sidebar = document.getElementById('sidebar');
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        tabBtns.forEach(b => b.classList.remove('active'));
-        tabPanels.forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-        sidebar.classList.remove('open');
-      });
-    });
-    document.getElementById('menu-btn').addEventListener('click', () => sidebar.classList.toggle('open'));
-
-    const canvas = document.getElementById('bg-canvas');
+    const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
-    const glow = document.getElementById('mouse-glow');
+    const glow = document.getElementById('aurora-cursor');
     let width, height, flakes = [];
     const mouse = { x: null, y: null };
     function resize() {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
       buildLights();
-      flakes = Array.from({ length: Math.min(Math.floor((width * height) / 11000), 110) }, () => ({
+      flakes = Array.from({ length: Math.min(Math.floor((width * height) / 10500), 120) }, () => ({
         x: Math.random() * width, y: Math.random() * height,
-        r: Math.random() * 2.8 + 1.1, vy: Math.random() * 0.9 + 0.45, vx: (Math.random() - 0.5) * 0.45
+        r: Math.random() * 2.6 + 1, vy: Math.random() * 0.9 + 0.4, vx: (Math.random() - 0.5) * 0.45
       }));
     }
     window.addEventListener('resize', resize);
-    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; glow.style.setProperty('--x', e.clientX + 'px'); glow.style.setProperty('--y', e.clientY + 'px'); });
-    window.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; glow.style.setProperty('--mx', e.clientX + 'px'); glow.style.setProperty('--my', e.clientY + 'px'); });
     function animate() {
       ctx.clearRect(0, 0, width, height);
       flakes.forEach(f => {
-        const wind = mouse.x !== null ? ((mouse.x / width) - 0.5) * 0.9 : 0;
-        f.x += f.vx + wind;
+        f.x += f.vx + (mouse.x !== null ? ((mouse.x / width) - 0.5) * 0.85 : 0);
         f.y += f.vy;
         if (f.y > height + 4) { f.y = -4; f.x = Math.random() * width; }
         if (f.x > width + 4) f.x = -4;
         if (f.x < -4) f.x = width + 4;
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 251, 235, 0.72)';
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255, 253, 240, 0.72)'; ctx.fill();
       });
       requestAnimationFrame(animate);
     }
