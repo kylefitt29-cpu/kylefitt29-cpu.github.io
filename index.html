@@ -69,15 +69,7 @@
       margin-bottom: 1.25rem;
     }
 
-    .logo-img {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      object-fit: cover;
-      box-shadow: 0 0 18px var(--glow);
-      flex-shrink: 0;
-    }
-
+    .logo-img { width: 36px; height: 36px; border-radius: 9px; object-fit: cover; box-shadow: 0 0 18px var(--glow); flex-shrink: 0; }
     .tab-list { display: flex; flex-direction: column; gap: 0.45rem; }
 
     .tab-btn {
@@ -98,13 +90,7 @@
     }
 
     .tab-btn:hover { background: rgba(255, 255, 255, 0.05); color: var(--text-main); }
-
-    .tab-btn.active {
-      background: rgba(88, 101, 242, 0.16);
-      border-color: rgba(88, 101, 242, 0.4);
-      color: #fff;
-      box-shadow: 0 4px 18px rgba(88, 101, 242, 0.18);
-    }
+    .tab-btn.active { background: rgba(88, 101, 242, 0.16); border-color: rgba(88, 101, 242, 0.4); color: #fff; box-shadow: 0 4px 18px rgba(88, 101, 242, 0.18); }
 
     .tab-badge {
       margin-left: auto;
@@ -142,18 +128,8 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
     .hero { text-align: center; padding: 2rem 1rem; }
-
-    .hero-logo {
-      width: 84px;
-      height: 84px;
-      border-radius: 20px;
-      object-fit: cover;
-      margin-bottom: 1.5rem;
-      box-shadow: 0 10px 35px var(--glow);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
+    .hero-logo { width: 84px; height: 84px; border-radius: 20px; object-fit: cover; margin-bottom: 1.5rem; box-shadow: 0 10px 35px var(--glow); border: 1px solid rgba(255, 255, 255, 0.12); }
 
     .pill {
       display: inline-flex;
@@ -221,46 +197,22 @@
 
     .secondary-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.22); }
 
-    .product-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      overflow: hidden;
-      backdrop-filter: blur(12px);
-      max-width: 420px;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
+    .product-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 18px; overflow: hidden; backdrop-filter: blur(12px); max-width: 420px; transition: transform 0.25s ease, border-color 0.25s ease; }
     .product-card:hover { transform: translateY(-4px); border-color: rgba(88, 101, 242, 0.5); }
-
-    .product-img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      border-bottom: 1px solid var(--card-border);
-      display: block;
-    }
-
+    .product-img { width: 100%; height: 220px; object-fit: cover; border-bottom: 1px solid var(--card-border); display: block; }
     .product-body { padding: 1.5rem; }
-    .product-tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-      background: rgba(88, 101, 242, 0.16);
-      color: #a5b4fc;
-      margin-bottom: 0.75rem;
-    }
+    .product-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.25rem 0.65rem; border-radius: 6px; background: rgba(88, 101, 242, 0.16); color: #a5b4fc; margin-bottom: 0.75rem; }
+    .product-actions { display: flex; flex-direction: column; gap: 0.65rem; margin-top: 1.35rem; }
 
-    .product-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      margin-top: 1.35rem;
-    }
+    .faq-list { display: flex; flex-direction: column; gap: 0.9rem; }
+    .faq-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 1.25rem 1.5rem; backdrop-filter: blur(12px); transition: border-color 0.2s ease; }
+    .faq-item[open] { border-color: rgba(88, 101, 242, 0.45); }
+    .faq-item summary { font-size: 1.05rem; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; color: var(--text-main); }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: '+'; font-size: 1.3rem; color: #a5b4fc; margin-left: 1rem; }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item p, .faq-item ul { color: var(--text-muted); font-size: 0.95rem; line-height: 1.65; margin-top: 0.85rem; }
+    .faq-item ul { padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
 
     .section-header { margin-bottom: 2rem; }
     .section-header h2 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; }
@@ -305,6 +257,7 @@
       <button class="tab-btn" data-tab="discord">&#128172; Discord Server</button>
       <button class="tab-btn" data-tab="about">&#8505;&#65039; Info / About Us</button>
       <button class="tab-btn" data-tab="team">&#128081; Team</button>
+      <button class="tab-btn" data-tab="faq">&#10067; FAQ</button>
     </div>
 
     <div class="sidebar-footer">&copy; 2026 Apex Assets</div>
@@ -334,7 +287,6 @@
         <h2>Apex Assets Shop</h2>
         <p>Purchase via Roblox Gamepass, then join our Discord to claim your instant file download.</p>
       </div>
-
       <div class="product-card">
         <img src="logov2.png" alt="LoadingScreen v1" class="product-img" />
         <div class="product-body">
@@ -344,12 +296,8 @@
             Smooth, custom-animated dark-mode loading screen with live percentage progress bar and fade-out transition. Drag-and-drop setup into ReplicatedFirst.
           </p>
           <div class="product-actions">
-            <a href="#" class="discord-btn gamepass-link" target="_blank" rel="noopener noreferrer">
-              Buy Gamepass on Roblox
-            </a>
-            <a href="#" class="secondary-btn invite-link" target="_blank" rel="noopener noreferrer">
-              Claim File in Discord
-            </a>
+            <a href="#" class="discord-btn gamepass-link" target="_blank" rel="noopener noreferrer">Buy Gamepass on Roblox</a>
+            <a href="#" class="secondary-btn invite-link" target="_blank" rel="noopener noreferrer">Claim File in Discord</a>
           </div>
         </div>
       </div>
@@ -440,6 +388,40 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="tab-faq" class="tab-panel">
+      <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <p>How Apex Assets works, where to find everything, and how to report any problems.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How does this website work?</summary>
+          <p>Apex Assets connects our asset showcase with Roblox and Discord. Pick an item in the Shop tab, purchase its linked Roblox Gamepass, and then head into our Discord server with proof of purchase to receive your Roblox Studio file (.rbxm).</p>
+        </details>
+        <details class="faq-item" open>
+          <summary>Where do I find everything?</summary>
+          <ul>
+            <li><strong>Home:</strong> Main overview and quick invite button to join our Discord server.</li>
+            <li><strong>Shop:</strong> Browse available Roblox Studio scripts and packs with Gamepass and claim buttons.</li>
+            <li><strong>Discord Server:</strong> Details on asset drops, giveaways, support channels, and the server invite.</li>
+            <li><strong>Info / About Us:</strong> Background on Apex Assets and how community feedback shapes releases.</li>
+            <li><strong>Team:</strong> Full list of our Owners and Admins running the server.</li>
+          </ul>
+        </details>
+        <details class="faq-item">
+          <summary>How do I install a script after claiming it?</summary>
+          <p>Open your place in Roblox Studio and drag the downloaded .rbxm file directly into the folder listed on the item card (for LoadingScreen v1, place it inside ReplicatedFirst).</p>
+        </details>
+        <details class="faq-item" open>
+          <summary>What if I find a bug or run into a problem?</summary>
+          <p>Report any broken links, missing files, website bugs, or script issues directly to Kyle inside the Apex Assets Discord server so it can be fixed right away.</p>
+          <div style="margin-top: 1.1rem;">
+            <a href="#" class="discord-btn invite-link" target="_blank" rel="noopener noreferrer">Report a Problem to Kyle</a>
+          </div>
+        </details>
       </div>
     </section>
 
