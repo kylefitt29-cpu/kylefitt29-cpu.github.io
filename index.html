@@ -19,16 +19,8 @@
       --text-muted: #94a3b8;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Inter', sans-serif;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg-dark);
@@ -38,22 +30,18 @@
       position: relative;
     }
 
-    /* Interactive Mouse-Tracking Background Canvas */
     #bg-canvas {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       z-index: -2;
       pointer-events: none;
     }
 
-    /* Ambient Mouse Spotlight Overlay */
     #mouse-glow {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       z-index: -1;
@@ -65,7 +53,6 @@
       );
     }
 
-    /* Navbar */
     nav {
       display: flex;
       justify-content: space-between;
@@ -92,36 +79,15 @@
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 1rem;
       color: #fff;
       box-shadow: 0 0 18px var(--glow);
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-    }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text-main); }
 
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--text-main);
-    }
-
-    /* Hero Section */
-    .hero {
-      max-width: 850px;
-      margin: 5rem auto 4rem;
-      padding: 0 2rem;
-      text-align: center;
-    }
+    .hero { max-width: 850px; margin: 5rem auto 4rem; padding: 0 2rem; text-align: center; }
 
     .pill {
       display: inline-flex;
@@ -137,13 +103,7 @@
       margin-bottom: 1.5rem;
     }
 
-    .pill-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-    }
+    .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; }
 
     h1 {
       font-size: clamp(2.6rem, 6vw, 4.4rem);
@@ -156,21 +116,8 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .hero p {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      max-width: 620px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.65;
-    }
-
-    /* Discord CTA Button */
-    .cta-group {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
+    .hero p { font-size: 1.15rem; color: var(--text-muted); max-width: 620px; margin: 0 auto 2.5rem; line-height: 1.65; }
+    .cta-group { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
 
     .discord-btn {
       display: inline-flex;
@@ -187,17 +134,8 @@
       transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .discord-btn:hover {
-      background: var(--accent-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 38px rgba(88, 101, 242, 0.55);
-    }
-
-    .discord-btn svg {
-      width: 24px;
-      height: 24px;
-      fill: currentColor;
-    }
+    .discord-btn:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 12px 38px rgba(88, 101, 242, 0.55); }
+    .discord-btn svg { width: 24px; height: 24px; fill: currentColor; }
 
     .secondary-btn {
       display: inline-flex;
@@ -213,37 +151,12 @@
       transition: background 0.2s, border-color 0.2s;
     }
 
-    .secondary-btn:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.2);
-    }
+    .secondary-btn:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); }
 
-    /* Features Grid */
-    .section {
-      max-width: 1100px;
-      margin: 5rem auto;
-      padding: 0 2rem;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-      letter-spacing: -0.02em;
-    }
-
-    .section-sub {
-      text-align: center;
-      color: var(--text-muted);
-      margin-bottom: 3rem;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 1.5rem;
-    }
+    .section { max-width: 1100px; margin: 5rem auto; padding: 0 2rem; }
+    .section-title { text-align: center; font-size: 2rem; font-weight: 700; margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+    .section-sub { text-align: center; color: var(--text-muted); margin-bottom: 3rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
 
     .card {
       background: var(--card-bg);
@@ -254,61 +167,28 @@
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(88, 101, 242, 0.45);
-    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(88, 101, 242, 0.45); }
+    .card-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(88, 101, 242, 0.15); color: #818cf8; display: grid; place-items: center; font-size: 1.25rem; margin-bottom: 1.25rem; }
+    .card h3 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+    .card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
 
-    .card-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: rgba(88, 101, 242, 0.15);
-      color: #818cf8;
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-      margin-bottom: 1.25rem;
-    }
+    .cta-box { max-width: 720px; margin: 0 auto; padding: 3rem 2rem; text-align: center; }
+    .cta-box h2 { font-size: 1.85rem; margin-bottom: 0.75rem; }
+    .cta-box p { color: var(--text-muted); margin-bottom: 1.75rem; }
 
-    .card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 0.6rem;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.6;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--card-border);
-      text-align: center;
-      padding: 2.5rem 2rem;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-top: 6rem;
-    }
+    footer { border-top: 1px solid var(--card-border); text-align: center; padding: 2.5rem 2rem; color: var(--text-muted); font-size: 0.9rem; margin-top: 6rem; }
 
     @media (max-width: 640px) {
-      .nav-links {
-        display: none;
-      }
-      .hero {
-        margin-top: 3rem;
-      }
+      .nav-links { display: none; }
+      .hero { margin-top: 3rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Mouse Tracking Canvas & Glow -->
   <canvas id="bg-canvas"></canvas>
   <div id="mouse-glow"></div>
 
-  <!-- Navigation -->
   <nav>
     <div class="logo">
       <div class="logo-badge">A</div>
@@ -317,11 +197,10 @@
     <div class="nav-links">
       <a href="#features">Features</a>
       <a href="#community">Community</a>
-      <a href="https://discord.gg/QYnQuY4Eak" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://discord.gg" target="_blank" rel="noopener noreferrer">Discord</a>
     </div>
   </nav>
 
-  <!-- Hero Section -->
   <header class="hero">
     <div class="pill">
       <span class="pill-dot"></span>
@@ -332,8 +211,7 @@
       Join our official Discord server to access curated assets, templates, exclusive drops, and a fast-growing community of creators.
     </p>
     <div class="cta-group">
-      <a href="https://discord.gg/QYnQuY4Eak" target="_blank" rel="noopener noreferrer" class="discord-btn">
-        <!-- Official Discord Icon SVG -->
+      <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="discord-btn">
         <svg viewBox="0 0 127.14 96.36" aria-hidden="true">
           <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
         </svg>
@@ -343,7 +221,6 @@
     </div>
   </header>
 
-  <!-- Features Section -->
   <section id="features" class="section">
     <h2 class="section-title">Everything You Need in One Server</h2>
     <p class="section-sub">Built for creators, developers, and designers looking for high-quality resources.</p>
@@ -366,4 +243,135 @@
     </div>
   </section>
 
-  <!-- Bottom CTA Section -->
+  <section id="community" class="section">
+    <div class="card cta-box">
+      <h2>Ready to Join Apex Assets?</h2>
+      <p>Click below to jump straight into the Discord server and unlock full access.</p>
+      <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="discord-btn">
+        Join Server Now
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Apex Assets. All rights reserved.
+  </footer>
+
+  <script>
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    const glow = document.getElementById('mouse-glow');
+
+    let width, height;
+    let particles = new Array();
+    const mouse = { x: null, y: null, radius: 160 };
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initParticles();
+    }
+
+    window.addEventListener('resize', resize);
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      glow.style.setProperty('--x', e.clientX + 'px');
+      glow.style.setProperty('--y', e.clientY + 'px');
+    });
+
+    window.addEventListener('mouseleave', () => {
+      mouse.x = null;
+      mouse.y = null;
+    });
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 0.6;
+        this.vy = (Math.random() - 0.5) * 0.6;
+        this.size = Math.random() * 2 + 1;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > width) this.vx *= -1;
+        if (this.y < 0 || this.y > height) this.vy *= -1;
+
+        if (mouse.x !== null && mouse.y !== null) {
+          const dx = this.x - mouse.x;
+          const dy = this.y - mouse.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < mouse.radius) {
+            const force = (mouse.radius - dist) / mouse.radius;
+            this.x += (dx / dist) * force * 1.8;
+            this.y += (dy / dist) * force * 1.8;
+          }
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(129, 140, 248, 0.55)';
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particles = new Array();
+      const count = Math.min(Math.floor((width * height) / 14000), 95);
+      for (let i = 0; i < count; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.strokeStyle = 'rgba(88, 101, 242, ' + (0.18 * (1 - dist / 120)) + ')';
+            ctx.lineWidth = 1;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+
+        if (mouse.x !== null && mouse.y !== null) {
+          const dx = particles[i].x - mouse.x;
+          const dy = particles[i].y - mouse.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < mouse.radius) {
+            ctx.beginPath();
+            ctx.strokeStyle = 'rgba(129, 140, 248, ' + (0.4 * (1 - dist / mouse.radius)) + ')';
+            ctx.lineWidth = 1.2;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    resize();
+    animate();
+  </script>
+</body>
+</html>
