@@ -220,7 +220,7 @@
     <section id="view-shop" class="view">
       <div class="head">
         <h2>Winter Marketplace</h2>
-        <p>Preview scripts live before buying via Roblox Gamepass, then claim your .rbxm in Discord.</p>
+        <p>Preview scripts live before buying via Roblox Gamepass, then claim your file in Discord.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 1.5rem;">
         <div class="feature-shop">
@@ -259,6 +259,24 @@
             </div>
           </div>
         </div>
+
+        <div class="feature-shop">
+          <div class="feature-media">
+            <img src="find.png" alt="Find the Button Template" />
+            <span class="price-pill">250 RBX</span>
+          </div>
+          <div class="feature-info">
+            <span class="season-tag" style="align-self: flex-start; margin: 0;">Full Game Template (.rbxl)</span>
+            <h3 style="font-size: 1.75rem; font-weight: 900;">Find the Button Template</h3>
+            <p style="color: var(--muted); line-height: 1.6;">Complete Find the Button starter game made by Kyle, ready to open, customize, and publish in Roblox Studio.</p>
+            <div class="explorer-path">Full Place File (.rbxl) — Open directly in Roblox Studio</div>
+            <div class="btn-row" style="justify-content: flex-start; margin-top: 0.35rem;">
+              <a href="#" class="btn-gold ftb-pass-link" data-pass-name="Find the Button Template" data-pass-price="250 RBX" target="_blank" rel="noopener noreferrer">Buy Now — 250 RBX</a>
+              <button type="button" class="btn-ghost save-toggle" data-id="find-the-button">Save Item</button>
+              <a href="#" class="btn-ghost invite-link" target="_blank" rel="noopener noreferrer">Claim in Discord</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -268,7 +286,7 @@
         <p>Live snapshot of published listings, active creators, saved items, and recent drops.</p>
       </div>
       <div class="bento" style="margin-bottom: 1.2rem;">
-        <div class="glass-card"><div class="cd-lbl">Published Listings</div><div class="kpi" id="stat-listings">2</div><p>Active items in the Shop</p></div>
+        <div class="glass-card"><div class="cd-lbl">Published Listings</div><div class="kpi" id="stat-listings">3</div><p>Active items in the Shop</p></div>
         <div class="glass-card"><div class="cd-lbl">Creators</div><div class="kpi" id="stat-creators" style="color: var(--mint);">3</div><p>Kyle, Tanmay &amp; robloxdev</p></div>
         <div class="glass-card"><div class="cd-lbl">Saved Items</div><div class="kpi" id="stat-saved" style="color: #fda4af;">0</div><p>Bookmarked on this device</p></div>
       </div>
@@ -285,7 +303,8 @@
       <div class="glass-card" style="margin-top: 1.1rem;">
         <h3>Recent Drop Log</h3>
         <div class="row-list">
-          <div class="list-row"><strong>Slide System Released (.rbxm)</strong><span style="color: var(--mint); font-size: 0.82rem;">New</span></div>
+          <div class="list-row"><strong>Find the Button Template (.rbxl)</strong><span style="color: var(--mint); font-size: 0.82rem;">New</span></div>
+          <div class="list-row"><strong>Slide System Released (100 RBX)</strong><span style="color: var(--mint); font-size: 0.82rem;">Live</span></div>
           <div class="list-row"><strong>Winter Redesign &amp; Glossy Dock</strong><span style="color: var(--gold); font-size: 0.82rem;">Dec 2026</span></div>
           <div class="list-row"><strong>LoadingScreen v1 Released (150 RBX)</strong><span style="color: var(--mint); font-size: 0.82rem;">Live</span></div>
         </div>
@@ -311,7 +330,7 @@
         <p>Claim purchased files, catch holiday giveaways, and chat with the crew.</p>
       </div>
       <div class="bento" style="margin-bottom: 1.2rem;">
-        <div class="glass-card"><h3>Asset Delivery</h3><p>Show your Roblox Gamepass purchase to receive your .rbxm file right away.</p></div>
+        <div class="glass-card"><h3>Asset Delivery</h3><p>Show your Roblox Gamepass purchase to receive your .rbxm or .rbxl file right away.</p></div>
         <div class="glass-card"><h3>Holiday Giveaways</h3><p>Seasonal drops, community polls, and early script previews for active members.</p></div>
         <div class="glass-card"><h3>Direct Help</h3><p>Fast setup help if you run into any issue inside Roblox Studio.</p></div>
       </div>
@@ -358,7 +377,7 @@
         <p>Clean, drag-and-drop Roblox Studio resources without the bloat.</p>
       </div>
       <div class="bento">
-        <div class="glass-card"><h3>Built for Speed</h3><p>Every script is packaged as a single .rbxm drop-in so you can install it in seconds and keep building your game.</p></div>
+        <div class="glass-card"><h3>Built for Speed</h3><p>Every script is packaged as a single .rbxm drop-in or .rbxl full place file so you can open it in seconds and keep building your game.</p></div>
         <div class="glass-card"><h3>Community Guided</h3><p>Members in our Discord suggest upcoming packs, UI styles, and seasonal drops.</p></div>
       </div>
     </section>
@@ -370,7 +389,7 @@
       </div>
       <details class="faq-item" open>
         <summary>How does this website work?</summary>
-        <p>Preview an asset in the Shop, buy its linked Roblox Gamepass, save favorites to your Control Center, and join Discord to claim your .rbxm file.</p>
+        <p>Preview an asset in the Shop, buy its linked Roblox Gamepass, save favorites to your Control Center, and join Discord to claim your file.</p>
       </details>
       <details class="faq-item" open>
         <summary>Where do I find everything?</summary>
@@ -419,15 +438,17 @@
     const inviteUrl = proto + ['d','i','s','c','o','r','d','.','g','g','/','H','J','9','b','z','D','w','k','f','S'].join('');
     const gamepassUrl = proto + ['w','w','w','.','r','o','b','l','o','x','.','c','o','m','/','g','a','m','e','-','p','a','s','s','/','2','1','2','6','4','6','8','8','9','7','/','L','o','a','d','i','n','g','S','c','r','e','e','n','-','v','1'].join('');
     const slidePassUrl = proto + ['w','w','w','.','r','o','b','l','o','x','.','c','o','m','/','g','a','m','e','-','p','a','s','s','/','2','1','2','8','7','6','6','3','2','0','/','S','l','i','d','e','-','s','y','s','t','e','m'].join('');
+    const ftbPassUrl = proto + ['w','w','w','.','r','o','b','l','o','x','.','c','o','m','/','g','a','m','e','-','p','a','s','s','/','2','1','2','9','1','5','2','3','2','9','/','f','i','n','d','-','t','h','e','-','b','u','t','t','o','n','-','t','e','m','p','l','a','t','e','-','m','a','d','e','-','b','y','-','k','y','l','e'].join('');
 
     document.querySelectorAll('.invite-link').forEach(a => { a.href = inviteUrl; });
     document.querySelectorAll('.gamepass-link').forEach(a => { a.href = gamepassUrl; });
     document.querySelectorAll('.slide-pass-link').forEach(a => { a.href = slidePassUrl; });
+    document.querySelectorAll('.ftb-pass-link').forEach(a => { a.href = ftbPassUrl; });
 
     const passModal = document.getElementById('pass-modal');
     const passModalText = document.getElementById('pass-modal-text');
     const passConfirmGo = document.getElementById('pass-confirm-go');
-    document.querySelectorAll('.gamepass-link, .slide-pass-link').forEach(btn => {
+    document.querySelectorAll('.gamepass-link, .slide-pass-link, .ftb-pass-link').forEach(btn => {
       btn.addEventListener('click', e => {
         e.preventDefault();
         const name = btn.dataset.passName || 'this Gamepass';
@@ -506,7 +527,8 @@
 
     const listings = [
       { id: 'loadingscreen-v1', title: 'LoadingScreen v1', price: '150 RBX', creator: 'Kyle' },
-      { id: 'slide-system', title: 'Slide System', price: '100 RBX', creator: 'Kyle' }
+      { id: 'slide-system', title: 'Slide System', price: '100 RBX', creator: 'Kyle' },
+      { id: 'find-the-button', title: 'Find the Button Template', price: '250 RBX', creator: 'Kyle' }
     ];
     const creators = { kyle: 'Owner', tanmay: 'Owner', robloxdev: 'Admin' };
     let savedIds = JSON.parse(localStorage.getItem('apex_saved') || '[]');
