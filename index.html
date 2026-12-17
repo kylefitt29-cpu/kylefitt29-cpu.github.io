@@ -184,6 +184,7 @@
     .modal-bg { display: none; position: fixed; inset: 0; z-index: 120; background: rgba(2, 6, 5, 0.85); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 1.2rem; }
     .modal-bg.open { display: flex; }
     .sim-screen { width: 100%; max-width: 560px; border-radius: 24px; background: #07080d; border: 1px solid var(--line); padding: 2.6rem 1.8rem; text-align: center; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75); }
+    .confirm-screen { width: 100%; max-width: 440px; border-radius: 24px; background: linear-gradient(160deg, rgba(16, 44, 34, 0.96), rgba(6, 16, 12, 0.98)); border: 1px solid rgba(252, 211, 77, 0.5); padding: 2rem 1.7rem; text-align: center; box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75); }
     .sim-bar-bg { width: 100%; max-width: 340px; height: 9px; margin: 1.2rem auto 1.5rem; border-radius: 999px; background: #181c2c; overflow: hidden; }
     .sim-bar-fill { width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #5865F2, #38bdf8); transition: width 0.08s linear; }
 
@@ -266,21 +267,41 @@
         <h2>Winter Marketplace</h2>
         <p>Preview scripts live before buying via Roblox Gamepass, then claim your .rbxm in Discord.</p>
       </div>
-      <div class="feature-shop">
-        <div class="feature-media">
-          <img src="logov2.png" alt="LoadingScreen v1" />
-          <span class="price-pill">150 RBX</span>
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <div class="feature-shop">
+          <div class="feature-media">
+            <img src="logov2.png" alt="LoadingScreen v1" />
+            <span class="price-pill">150 RBX</span>
+          </div>
+          <div class="feature-info">
+            <span class="season-tag" style="align-self: flex-start; margin: 0;">Featured Studio Script</span>
+            <h3 style="font-size: 1.75rem; font-weight: 900;">LoadingScreen v1</h3>
+            <p style="color: var(--muted); line-height: 1.6;">Animated dark-mode loading screen with live percentage counter, rounded progress bar, and smooth fade-out transition.</p>
+            <div class="explorer-path">game &gt; ReplicatedFirst &gt; ApexLoadingScreen (LocalScript)</div>
+            <div class="btn-row" style="justify-content: flex-start; margin-top: 0.35rem;">
+              <a href="#" class="btn-gold gamepass-link" data-pass-name="LoadingScreen v1" data-pass-price="150 RBX" target="_blank" rel="noopener noreferrer">Buy Now — 150 RBX</a>
+              <button type="button" class="btn-primary" id="open-sim-btn">Preview Live</button>
+              <button type="button" class="btn-ghost save-toggle" data-id="loadingscreen-v1">Save Item</button>
+              <a href="#" class="btn-ghost invite-link" target="_blank" rel="noopener noreferrer">Claim in Discord</a>
+            </div>
+          </div>
         </div>
-        <div class="feature-info">
-          <span class="season-tag" style="align-self: flex-start; margin: 0;">Featured Studio Script</span>
-          <h3 style="font-size: 1.75rem; font-weight: 900;">LoadingScreen v1</h3>
-          <p style="color: var(--muted); line-height: 1.6;">Animated dark-mode loading screen with live percentage counter, rounded progress bar, and smooth fade-out transition.</p>
-          <div class="explorer-path">game &gt; ReplicatedFirst &gt; ApexLoadingScreen (LocalScript)</div>
-          <div class="btn-row" style="justify-content: flex-start; margin-top: 0.35rem;">
-            <a href="#" class="btn-gold gamepass-link" target="_blank" rel="noopener noreferrer">Buy Now — 150 RBX</a>
-            <button type="button" class="btn-primary" id="open-sim-btn">Preview Live</button>
-            <button type="button" class="btn-ghost save-toggle" data-id="loadingscreen-v1">Save Item</button>
-            <a href="#" class="btn-ghost invite-link" target="_blank" rel="noopener noreferrer">Claim in Discord</a>
+
+        <div class="feature-shop">
+          <div class="feature-media">
+            <img src="slide.png" alt="Slide System" />
+            <span class="price-pill">200 RBX</span>
+          </div>
+          <div class="feature-info">
+            <span class="season-tag" style="align-self: flex-start; margin: 0;">Movement System (.rbxm)</span>
+            <h3 style="font-size: 1.75rem; font-weight: 900;">Slide System</h3>
+            <p style="color: var(--muted); line-height: 1.6;">Smooth character sliding system packaged as a drag-and-drop Roblox Studio .rbxm model file.</p>
+            <div class="explorer-path">game &gt; StarterPlayer &gt; StarterCharacterScripts &gt; SlidingSystem</div>
+            <div class="btn-row" style="justify-content: flex-start; margin-top: 0.35rem;">
+              <a href="#" class="btn-gold slide-pass-link" data-pass-name="Slide System" data-pass-price="200 RBX" target="_blank" rel="noopener noreferrer">Buy Now — 200 RBX</a>
+              <button type="button" class="btn-ghost save-toggle" data-id="slide-system">Save Item</button>
+              <a href="#" class="btn-ghost invite-link" target="_blank" rel="noopener noreferrer">Claim in Discord</a>
+            </div>
           </div>
         </div>
       </div>
@@ -292,7 +313,7 @@
         <p>Live snapshot of published listings, active creators, saved items, and recent drops.</p>
       </div>
       <div class="bento" style="margin-bottom: 1.2rem;">
-        <div class="glass-card"><div class="cd-lbl">Published Listings</div><div class="kpi" id="stat-listings">1</div><p>Active items in the Shop</p></div>
+        <div class="glass-card"><div class="cd-lbl">Published Listings</div><div class="kpi" id="stat-listings">2</div><p>Active items in the Shop</p></div>
         <div class="glass-card"><div class="cd-lbl">Creators</div><div class="kpi" id="stat-creators" style="color: var(--mint);">3</div><p>Kyle, Tanmay &amp; robloxdev</p></div>
         <div class="glass-card"><div class="cd-lbl">Saved Items</div><div class="kpi" id="stat-saved" style="color: #fda4af;">0</div><p>Bookmarked on this device</p></div>
       </div>
@@ -309,6 +330,7 @@
       <div class="glass-card" style="margin-top: 1.1rem;">
         <h3>Recent Drop Log</h3>
         <div class="row-list">
+          <div class="list-row"><strong>Slide System Released (.rbxm)</strong><span style="color: var(--mint); font-size: 0.82rem;">New</span></div>
           <div class="list-row"><strong>Winter Redesign &amp; Glossy Dock</strong><span style="color: var(--gold); font-size: 0.82rem;">Dec 2026</span></div>
           <div class="list-row"><strong>LoadingScreen v1 Released (150 RBX)</strong><span style="color: var(--mint); font-size: 0.82rem;">Live</span></div>
         </div>
@@ -425,13 +447,44 @@
       </div>
     </div>
   </div>
+
+  <div class="modal-bg" id="pass-modal" role="dialog" aria-modal="true" aria-label="Confirm Gamepass redirect">
+    <div class="confirm-screen">
+      <span class="season-tag" style="margin-bottom: 0.85rem;">Leaving Apex Assets</span>
+      <h3 style="font-size: 1.45rem; font-weight: 900; color: #fffbeb; margin-bottom: 0.65rem;">Go to this Gamepass?</h3>
+      <p id="pass-modal-text" style="color: var(--muted); font-size: 0.94rem; line-height: 1.6; margin-bottom: 1.5rem;">Are you sure you want to open this Roblox Gamepass page in a new tab?</p>
+      <div class="btn-row">
+        <a href="#" class="btn-gold" id="pass-confirm-go" target="_blank" rel="noopener noreferrer">Yes, Continue</a>
+        <button type="button" class="btn-ghost" id="pass-confirm-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
   <script>
     const proto = ['h','t','t','p','s',':','/','/'].join('');
     const inviteUrl = proto + ['d','i','s','c','o','r','d','.','g','g','/','H','J','9','b','z','D','w','k','f','S'].join('');
     const gamepassUrl = proto + ['w','w','w','.','r','o','b','l','o','x','.','c','o','m','/','g','a','m','e','-','p','a','s','s','/','2','1','2','6','4','6','8','8','9','7','/','L','o','a','d','i','n','g','S','c','r','e','e','n','-','v','1'].join('');
+    const slidePassUrl = proto + ['w','w','w','.','r','o','b','l','o','x','.','c','o','m','/','g','a','m','e','-','p','a','s','s','/','2','1','2','8','7','6','6','3','2','0','/','S','l','i','d','e','-','s','y','s','t','e','m'].join('');
 
     document.querySelectorAll('.invite-link').forEach(a => { a.href = inviteUrl; });
     document.querySelectorAll('.gamepass-link').forEach(a => { a.href = gamepassUrl; });
+    document.querySelectorAll('.slide-pass-link').forEach(a => { a.href = slidePassUrl; });
+
+    const passModal = document.getElementById('pass-modal');
+    const passModalText = document.getElementById('pass-modal-text');
+    const passConfirmGo = document.getElementById('pass-confirm-go');
+    document.querySelectorAll('.gamepass-link, .slide-pass-link').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        const name = btn.dataset.passName || 'this Gamepass';
+        const price = btn.dataset.passPrice || '';
+        passModalText.textContent = 'Are you sure you want to go to the Roblox Gamepass for ' + name + (price ? ' (' + price + ')' : '') + '?';
+        passConfirmGo.href = btn.href;
+        passModal.classList.add('open');
+      });
+    });
+    passConfirmGo.addEventListener('click', () => { passModal.classList.remove('open'); });
+    document.getElementById('pass-confirm-cancel').addEventListener('click', () => { passModal.classList.remove('open'); });
+    passModal.addEventListener('click', e => { if (e.target === passModal) passModal.classList.remove('open'); });
 
     function switchView(name) {
       document.querySelectorAll('.nav-pill').forEach(b => b.classList.toggle('active', b.dataset.view === name));
@@ -497,7 +550,10 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    const listings = [{ id: 'loadingscreen-v1', title: 'LoadingScreen v1', price: '150 RBX', creator: 'Kyle' }];
+    const listings = [
+      { id: 'loadingscreen-v1', title: 'LoadingScreen v1', price: '150 RBX', creator: 'Kyle' },
+      { id: 'slide-system', title: 'Slide System', price: '200 RBX', creator: 'Kyle' }
+    ];
     const creators = { kyle: 'Owner', tanmay: 'Owner', robloxdev: 'Admin' };
     let savedIds = JSON.parse(localStorage.getItem('apex_saved') || '[]');
     function renderControl() {
@@ -571,26 +627,3 @@
       height = canvas.height = window.innerHeight;
       buildLights();
       flakes = Array.from({ length: Math.min(Math.floor((width * height) / 10500), 120) }, () => ({
-        x: Math.random() * width, y: Math.random() * height,
-        r: Math.random() * 2.6 + 1, vy: Math.random() * 0.9 + 0.4, vx: (Math.random() - 0.5) * 0.45
-      }));
-    }
-    window.addEventListener('resize', resize);
-    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; glow.style.setProperty('--mx', e.clientX + 'px'); glow.style.setProperty('--my', e.clientY + 'px'); });
-    function animate() {
-      ctx.clearRect(0, 0, width, height);
-      flakes.forEach(f => {
-        f.x += f.vx + (mouse.x !== null ? ((mouse.x / width) - 0.5) * 0.85 : 0);
-        f.y += f.vy;
-        if (f.y > height + 4) { f.y = -4; f.x = Math.random() * width; }
-        if (f.x > width + 4) f.x = -4;
-        if (f.x < -4) f.x = width + 4;
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255, 253, 240, 0.72)'; ctx.fill();
-      });
-      requestAnimationFrame(animate);
-    }
-    resize();
-    animate();
-  </script>
-</body>
-</html>
