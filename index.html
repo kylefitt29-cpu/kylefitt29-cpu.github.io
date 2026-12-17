@@ -13,7 +13,6 @@
       --bg-0: #040b09;
       --bg-1: #0a1f18;
       --glass: rgba(11, 28, 22, 0.72);
-      --glass-strong: rgba(12, 32, 25, 0.46);
       --line: rgba(255, 255, 255, 0.22);
       --line-soft: rgba(255, 255, 255, 0.14);
       --crimson: #e11d48;
@@ -86,63 +85,19 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.48), inset 0 -1px 1px rgba(0, 0, 0, 0.28), 0 3px 10px rgba(0, 0, 0, 0.24);
       transition: all 0.2s ease;
     }
-    .nav-pill::before {
-      content: '';
-      position: absolute;
-      top: 1px;
-      left: 8%;
-      right: 8%;
-      height: 46%;
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.04));
-      pointer-events: none;
-    }
-    .nav-pill:hover {
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.42);
-      transform: translateY(-1px);
-      filter: brightness(1.14);
-    }
-    .nav-pill.active {
-      color: #fff;
-      border-color: rgba(255, 232, 163, 0.72);
-      background: linear-gradient(180deg, #ff6b8b 0%, #e11d48 49%, #9f1239 50%, #be123c 100%);
-      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.68), inset 0 -2px 3px rgba(60, 4, 22, 0.5), 0 8px 22px rgba(225, 29, 72, 0.52);
-    }
+    .nav-pill::before { content: ''; position: absolute; top: 1px; left: 8%; right: 8%; height: 46%; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.04)); pointer-events: none; }
+    .nav-pill:hover { color: #fff; border-color: rgba(255, 255, 255, 0.42); transform: translateY(-1px); filter: brightness(1.14); }
+    .nav-pill.active { color: #fff; border-color: rgba(255, 232, 163, 0.72); background: linear-gradient(180deg, #ff6b8b 0%, #e11d48 49%, #9f1239 50%, #be123c 100%); box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.68), inset 0 -2px 3px rgba(60, 4, 22, 0.5), 0 8px 22px rgba(225, 29, 72, 0.52); }
 
     .dock-tools { display: flex; align-items: center; gap: 0.35rem; padding-left: 0.45rem; margin-left: 0.15rem; border-left: 1px solid var(--line-soft); flex-shrink: 0; }
-    .icon-pill {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(252, 211, 77, 0.45);
-      background: linear-gradient(180deg, rgba(255, 241, 184, 0.32) 0%, rgba(245, 158, 11, 0.14) 50%, rgba(180, 83, 9, 0.2) 100%);
-      color: #fef08a;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.46rem 0.76rem;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52), 0 3px 10px rgba(0, 0, 0, 0.25);
-      transition: filter 0.2s ease, transform 0.2s ease;
-    }
+    .icon-pill { border: 1px solid rgba(252, 211, 77, 0.45); background: linear-gradient(180deg, rgba(255, 241, 184, 0.32) 0%, rgba(245, 158, 11, 0.14) 50%, rgba(180, 83, 9, 0.2) 100%); color: #fef08a; font-size: 0.78rem; font-weight: 700; padding: 0.46rem 0.76rem; border-radius: 999px; cursor: pointer; white-space: nowrap; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52), 0 3px 10px rgba(0, 0, 0, 0.25); transition: filter 0.2s ease, transform 0.2s ease; }
     .icon-pill:hover { filter: brightness(1.16); transform: translateY(-1px); }
     .stage { position: relative; z-index: 2; max-width: 1080px; margin: 0 auto; padding: 7.4rem 1.4rem 4.2rem; }
     .view { display: none; animation: liftIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
     .view.active { display: block; }
     @keyframes liftIn { from { opacity: 0; transform: translateY(10px) scale(0.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-    .hero-card {
-      position: relative;
-      overflow: hidden;
-      text-align: center;
-      padding: 3.4rem 1.8rem 2.8rem;
-      border-radius: 30px;
-      background: linear-gradient(160deg, rgba(16, 42, 32, 0.84), rgba(6, 16, 12, 0.9));
-      border: 1px solid var(--line);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09);
-    }
+    .hero-card { text-align: center; padding: 3.4rem 1.8rem 2.8rem; border-radius: 30px; background: linear-gradient(160deg, rgba(16, 42, 32, 0.84), rgba(6, 16, 12, 0.9)); border: 1px solid var(--line); backdrop-filter: blur(18px); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09); }
     .hero-crest { width: 92px; height: 92px; border-radius: 26px; object-fit: cover; border: 2px solid var(--gold); box-shadow: 0 12px 38px rgba(225, 29, 72, 0.35), 0 0 32px rgba(252, 211, 77, 0.22); margin-bottom: 1.25rem; }
     .season-tag { display: inline-flex; align-items: center; gap: 0.48rem; padding: 0.36rem 0.95rem; border-radius: 999px; background: rgba(225, 29, 72, 0.18); border: 1px solid rgba(252, 211, 77, 0.45); color: #fef08a; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1.15rem; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
@@ -538,7 +493,6 @@
       buildLights();
     });
     buildLights();
-
     function updateCountdown() {
       const target = new Date('2026-12-25T00:00:00Z').getTime();
       const diff = Math.max(0, target - Date.now());
@@ -627,3 +581,26 @@
       height = canvas.height = window.innerHeight;
       buildLights();
       flakes = Array.from({ length: Math.min(Math.floor((width * height) / 10500), 120) }, () => ({
+        x: Math.random() * width, y: Math.random() * height,
+        r: Math.random() * 2.6 + 1, vy: Math.random() * 0.9 + 0.4, vx: (Math.random() - 0.5) * 0.45
+      }));
+    }
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; glow.style.setProperty('--mx', e.clientX + 'px'); glow.style.setProperty('--my', e.clientY + 'px'); });
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      flakes.forEach(f => {
+        f.x += f.vx + (mouse.x !== null ? ((mouse.x / width) - 0.5) * 0.85 : 0);
+        f.y += f.vy;
+        if (f.y > height + 4) { f.y = -4; f.x = Math.random() * width; }
+        if (f.x > width + 4) f.x = -4;
+        if (f.x < -4) f.x = width + 4;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255, 253, 240, 0.72)'; ctx.fill();
+      });
+      requestAnimationFrame(animate);
+    }
+    resize();
+    animate();
+  </script>
+</body>
+</html>
