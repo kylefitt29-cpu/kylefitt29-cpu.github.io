@@ -184,7 +184,7 @@
   <div class="light-strand" id="light-strand" aria-hidden="true"></div>
   <canvas id="snow-canvas"></canvas>
   <div id="aurora-cursor"></div>
-  <audio id="bg-music" src="christmas.mp3" loop preload="auto"></audio>
+  <audio id="bg-music" src="Phonk.mp3" loop preload="auto"></audio>
 
   <header class="dock-wrap">
     <nav class="dock" aria-label="Main navigation">
@@ -202,7 +202,7 @@
       <button class="nav-pill" data-view="faq">FAQ</button>
       <div class="dock-tools">
         <button type="button" class="icon-pill" id="lights-toggle" title="Cycle string lights">Lights: Multi</button>
-        <button type="button" class="icon-pill" id="music-toggle" title="Play or pause holiday music">Music: Off</button>
+        <button type="button" class="icon-pill" id="music-toggle" title="Play or pause Phonk.mp3">Phonk: Off</button>
       </div>
     </nav>
   </header>
@@ -312,7 +312,7 @@
         <article class="shop-tile" data-cat="games" data-title="find the button template full game rbxl kyle">
           <div class="tile-cover">
             <img src="find.png" alt="Find the Button Template" />
-            <span class="price-pill">500 RBX</span>
+            <span class="price-pill">250 RBX</span>
             <span class="tile-cat">Full Game</span>
           </div>
           <div class="tile-body">
@@ -320,7 +320,7 @@
             <p>Complete Find the Button starter game made by Kyle, ready to customize and publish in Studio.</p>
             <div class="explorer-path">Full Place File (.rbxl) — Open directly in Roblox Studio</div>
             <div class="tile-actions">
-              <a href="#" class="btn-gold ftb-pass-link" data-pass-name="Find the Button Template" data-pass-price="500 RBX" target="_blank" rel="noopener noreferrer">Buy — 500 RBX</a>
+              <a href="#" class="btn-gold ftb-pass-link" data-pass-name="Find the Button Template" data-pass-price="250 RBX" target="_blank" rel="noopener noreferrer">Buy — 250 RBX</a>
               <button type="button" class="btn-ghost save-toggle" data-id="find-the-button">Save Item</button>
             </div>
             <div class="tile-sub">
@@ -439,7 +439,7 @@
         <summary>Where do I find everything?</summary>
         <ul>
           <li><strong>Top Dock:</strong> Switch between Home, Shop, Control Center, Hall of Fame, Discord, Team, About, and FAQ.</li>
-          <li><strong>Dock Right Side:</strong> Toggle the top string lights (Multi / Warm / Off) and holiday music.</li>
+          <li><strong>Dock Right Side:</strong> Toggle the top string lights (Multi / Warm / Off) and Phonk music.</li>
         </ul>
       </details>
       <details class="faq-item" open>
@@ -653,10 +653,11 @@
     audio.volume = 0.4;
     musicBtn.addEventListener('click', () => {
       if (audio.paused) {
-        audio.play().then(() => { musicBtn.textContent = 'Music: On'; }).catch(() => { musicBtn.textContent = 'No MP3'; });
+        audio.load();
+        audio.play().then(() => { musicBtn.textContent = 'Phonk: On'; }).catch(() => { musicBtn.textContent = 'Missing Phonk.mp3'; });
       } else {
         audio.pause();
-        musicBtn.textContent = 'Music: Off';
+        musicBtn.textContent = 'Phonk: Off';
       }
     });
 
